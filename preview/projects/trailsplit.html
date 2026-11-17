@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrailSplit — Sahil Dhurat</title>
+<meta name="description" content="Treats a trek&#x27;s gear, carry load and costs as one problem: who carries what, who owes whom, recalculated whenever plans change.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects" aria-current="page">Projects</a>
+      <a class="hide-sm" href="../#case-studies">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#projects">Projects</a> / 07 · TrailSplit</p>
+      <h1 id="case-title">TrailSplit</h1>
+      <p class="kind-line">Group trek planner</p>
+      <p class="lede">TrailSplit is a group-trip planning website for trekkers that treats a trek's gear, carry-load, and cost as a single problem — computing who owes whom and who carries what, and recomputing both the moment anything changes.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://trek-plan.vercel.app/">Live app</a>
+        <a class="btn" href="https://github.com/sahildhurat/TrekPlan">Code</a>
+        <a class="btn" href="https://drive.google.com/file/d/1Bd7zbDq4rSwtPF0hvK4mLmcqYJRvM2wu/view?usp=sharing">Full report</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The call</h2>
+      <p>It calculates, but never moves money. "P2 pays P1 ₹450" is where it stops, which kept the build focused on the part no other app does.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter boxed" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">The Problem</h2></div>
+    <div class="prose">
+<p>Planning a group trek is two coordination problems tangled into one: splitting the money fairly and distributing the physical load fairly. The person who brings the tent has both spent money and taken on weight — but every existing tool sees only one side. Expense-splitters like Splitwise settle the cash and can't tell that the tent-owner is also hauling three extra kilos; packing-list apps track gear but ignore who paid and who carries. So groups improvise with a WhatsApp thread and a half-maintained spreadsheet, and someone always over-pays or over-carries — reliably the most generous person. Then someone drops out two days before departure, the split, the manifest, and the load all need to change at once, and nobody updates the sheet correctly. (The pain points here come from firsthand trekking, not abstraction.)</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">What it does</h2></div>
+    <div class="prose">
+<p>TrailSplit is a two-sided website. An <strong>organiser</strong> creates a trip, defines the required shared-gear manifest, sets each participant's carry capacity and a rental-equivalent value for shared gear, and watches a master dashboard. <strong>Participants</strong> join by link, claim what they'll carry, add personal gear, and log expenses — then see a personal view of exactly what they owe and what they must carry.</p>
+<p>From that, three things stay continuously, automatically correct:</p>
+<ul><li><strong>Fair cost settlement</strong> — cash expenses <em>and</em> the imputed value of contributed gear folded into one ledger, reduced to a short "who pays whom" list.</li><li><strong>Balanced carry-load</strong> — shared-gear weight distributed across the group by each person's capacity, so no one is quietly overloaded.</li><li><strong>Gap detection</strong> — required gear nobody has claimed, and carriers pushed over capacity, surfaced as alerts before the group leaves the trailhead.</li></ul>
+<p>The feature that makes it more than an expense-splitter: it treats one gear item as a <strong>cost, a credit, and a load at the same time</strong> — and it keeps <em>who uses an item</em> separate from <em>who carries it</em>, because the tent's owner often isn't the one carrying it.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">Key decisions &amp; tradeoffs</h2></div>
+    <div class="prose">
+<p><strong>The defining boundary: it computes, but never moves money.</strong> The output is "P2 pays P1 ₹450" and it stops there. That one decision sidesteps the entire complexity of payment integrations and keeps the focus on the differentiated part — the engine. Multi-currency, packing checklists, weather, maps, chat, notifications, gear-rental sourcing, and real-time sync were all cut to V2+ for the same reason: each is a scope-creep magnet that would delay a working V1.</p>
+<p>Engineering trades, made on purpose:</p>
+<ul><li><strong>Rental-equivalent valuation</strong> for owned gear over purchase price or depreciation — more defensible (the owner keeps the item) and simpler to reason about.</li><li><strong>Greedy (near-minimal) debt simplification</strong> over an exact solve — the exact problem is NP-hard; the heuristic is standard and performant.</li><li><strong>Asynchronous refetch</strong> over WebSockets — trek planning isn't real-time collaboration, so a pull-on-load model removes an entire class of sync complexity for no real cost.</li><li><strong>A pure engine over DB-side computation</strong> — keeping the logic in a dependency-free module (not SQL triggers or stored procedures) is what makes the hard part exhaustively testable and portable.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">How I built it</h2></div>
+    <div class="prose">
+<p>The stack is deliberately conventional so the novelty stays where it belongs — in the engine. Next.js + Tailwind + ShadCN on Vercel; a Node API and PostgreSQL on Railway; secrets server-side only.</p>
+<h3>Architecture &amp; data flow</h3>
+<p>The system strictly separates <strong>derived computation</strong> from the <strong>persistent data layer</strong> and the <strong>UI</strong>. Every mutation follows one path: the client writes to Postgres through the API, the API then re-reads the <em>entire</em> trip state and hands it to a pure engine, and the engine returns the freshly derived results alongside the source data. Nothing derived is ever written back.</p>
+<figure class="diagram"><img src="../assets/img/trailsplit-architecture.png" width="629" height="182" alt="TrailSplit architecture: the Next.js UI on Vercel talks to a Node API on Railway, which reads and writes source tables in PostgreSQL and sends raw trip state to the pure engine for settle() and distribute()."></figure>
+<h3>The data model — and the one decision the whole thing rests on</h3>
+<p>Seven source-of-truth tables (<code>trips</code>, <code>participants</code>, <code>gear_items</code>, <code>gear_beneficiaries</code>, <code>gear_carry</code>, <code>expenses</code>, <code>expense_beneficiaries</code>). The decisive design choice is splitting gear into <strong>two independent relations</strong>:</p>
+<ul><li><code>gear_beneficiaries</code> — <em>who uses an item</em> → drives <strong>cost</strong>.</li><li><code>gear_carry</code> — <em>who physically carries it</em> → drives <strong>load</strong>.</li></ul>
+<p>A tent's owner may not be its carrier; the person who pays for fuel may carry nothing. Collapsing "uses" and "carries" into one field — the obvious shortcut — would make the cost and load engines impossible to run correctly and independently. Keeping them separate is the structural reason the coupling works. Gear items also carry a <code>value_basis</code> (<code>rental_equiv | none</code>) and <code>rental_equiv_value</code>, and expenses carry a <code>split_rule</code> (<code>equal | weighted</code>), so both engines read explicit, source-level intent rather than inferring it.</p>
+<h3>The engine — two pure functions</h3>
+<p>The core is a <strong>dependency-free module</strong> (<code>/lib/engine</code>) with zero I/O — JSON state in, JSON results out — which is what makes it exhaustively unit-testable in isolation:</p>
+<pre class="code"><code>settle(state)     → { netBalances[], transactions[{ from, to, amount }] }
+distribute(state) → { loadAssignments[{ participant, kg, utilization }], gaps[] }
+// pure · no I/O · recomputed from source tables on every state change</code></pre>
+<p><strong>Settlement (a continuous, netting problem).</strong> Every cost event — a cash expense or a contributed gear item valued at its rental-equivalent — credits the payer/owner <code>+A</code> and debits each beneficiary their share of <code>A</code>. Summing across events gives each participant a net balance, and those balances must sum to exactly zero — a <strong>conservation invariant</strong> I use as a built-in test oracle. To turn balances into payments, the engine solves the minimum-cash-flow problem with the standard <strong>greedy heuristic</strong>: sort into creditors and debtors, repeatedly match the largest creditor against the largest debtor, settle <code>min(|credit|, |debt|)</code>, and repeat until everyone nets to zero. Exact minimisation is NP-hard; greedy is near-minimal and the accepted trade.</p>
+<p><strong>Load distribution (a discrete, partitioning problem).</strong> Only shared gear is redistributable — personal gear is a fixed baseline on its owner. The goal is to minimise the worst <code>load / capacity</code> ratio across the group, which is multiway number partitioning (also NP-hard), solved with the <strong>LPT (Longest Processing Time) heuristic</strong>: sort shared items heaviest-first and assign each to the participant with the lowest current utilisation ratio. Explicit "I'll carry this" claims act as fixed pre-assignments the algorithm packs around. A zero-capacity participant yields an infinite ratio, so they're never assigned shared gear — while still participating fully in the cost ledger.</p>
+<p>The headline that motivates the whole architecture: <strong>cash is continuous (netting); gear is discrete (partitioning)</strong> — two different mathematical structures coupled through the same items, both of which must stay fair as membership changes.</p>
+<h3>Recompute, don't mutate</h3>
+<p>The principle running through everything: <strong>derived data is never stored as the source of truth.</strong> Balances, transactions, load assignments, and gaps are recomputed from source tables on every change. That single rule is why a last-minute drop-out resolves correctly across all three dimensions at once instead of leaving a stale, half-right spreadsheet — the recompute is the feature.</p>
+<h3>Build order &amp; testing</h3>
+<p>Engine-first, deliberately: the pure module was built and fully tested <em>before</em> any UI existed. The phases — schema + a complex 8-person seed trip → <code>settle()</code> with tests (greedy algorithm + zero-sum invariant) → <code>distribute()</code> with tests (LPT assignment) → integration tests simulating messy mutations like drop-outs → the API recompute wrapper → organiser &amp; participant UIs and dashboards → deploy. The discipline: don't proceed past the engine until every unit test passes, because every UI bug above a broken engine is unfixable from the UI.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">Challenges &amp; what's next</h2></div>
+    <div class="prose">
+<p>The hardest part — and what proves the engine is real rather than a happy-path demo — is that one state change ripples across cost, load, and gaps at once. Each of these coupled edge cases is handled and unit-tested: a <strong>participant drop-out</strong> (released gear, re-split ledger, redistributed load, possible new gap); the <strong>ghost creditor</strong> (someone who paid for the train tickets then drops is still owed by the group, so the engine directs the remaining members to pay them); <strong>unclaimed required gear</strong> flagged as a gap; <strong>more heavy items than carriers</strong> tripping an over-capacity safety warning; a <strong>non-beneficiary contributor</strong> (owns and carries the sat-phone but charges only the others); a <strong>zero-capacity injured participant</strong> (utilisation → infinity, so never assigned load but still in the cost ledger); and a <strong>single-participant trip</strong> that must not divide by zero.</p>
+<p><strong>What's next:</strong> validation on a real trek with a real group — the honest test of whether computed fairness feels fair in practice. After that, a payment hand-off via UPI deep-links (still never holding money, just pre-filling the transfer) and packing checklists earn their place. Three questions are already scoped: whether personal gear counts against carry capacity, whether a guest-join link is enough or accounts are needed, and whether a gear owner can override the organiser's valuation.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#projects"><span>Back to</span>All projects</a>
+    <a href="../projects/ai-news.html"><span>Next</span>AI News</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

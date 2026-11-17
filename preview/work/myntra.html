@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why saved items don't get bought — Sahil Dhurat</title>
+<meta name="description" content="Discovery research on 6,985 Myntra reviews and comments, and Match Check, a prototype that resolves purchase doubt on a wishlisted item inside the app.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work" aria-current="page">Work</a>
+      <a class="hide-sm" href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#case-studies">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#work">Work</a> / 03 · Myntra</p>
+      <h1 id="case-title">Why saved items don't get bought</h1>
+      <p class="lede">Shoppers wishlist fashion items because they're interested but not confident, then leave Myntra to settle the doubt. I built a discovery engine over 6,985 reviews and comments to find what stops the purchase, and Match Check, a prototype that resolves that doubt inside the app.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://myntra-match-check-rho.vercel.app/">Try the MVP</a>
+        <a class="btn" href="https://scraper-spd2.vercel.app/">Discovery dashboard</a>
+        <a class="btn" href="https://github.com/sahildhurat/gradprojectmyntra">MVP code</a>
+        <a class="btn" href="https://github.com/sahildhurat/Grad-Proj_Scraper">Discovery engine code</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <div class="phone dark"><img src="../assets/img/myntra-match-check.png" width="360" height="800" alt="Match Check result screen for a saved waistcoat, listing trust checks and reasons it could work"></div>
+      <figcaption>Match Check result screen, with illustrative product data</figcaption>
+    </figure>
+  </section>
+</div>
+
+<div class="wrap">
+
+  <section class="short" aria-labelledby="short-title">
+    <div class="section-head"><div><h2 id="short-title" class="kicker" style="font:500 13px/1.4 var(--mono);letter-spacing:.09em;color:var(--cobalt)">In short</h2></div></div>
+    <div class="short-grid">
+      <ul>
+        <li>Value is the top friction: 257 of 516 high-confidence stories. Most of them (56.4%) question whether the quality justifies the price; only 24.1% are hunting the same item cheaper.</li>
+        <li>Fit and size (120 stories) and trusting that a listing is genuine (99) come next. All three show up in both Play Store reviews and YouTube comments.</li>
+        <li>Match Check answers "is this right for me?" on a saved item: trust checks, cost per wear, an evidence-referenced assessment and a vote from friends, all inside Myntra.</li>
+      </ul>
+      <div class="insight-card"><p class="kicker">The insight</p><p>The wishlist stores the item but resolves nothing.</p></div>
+    </div>
+    <h3 style="margin-top:44px;font:500 13px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)">What I did</h3>
+    <ul class="tasks" style="margin-top:14px">
+      <li><span>Built a discovery engine over 6,985 Play Store reviews and YouTube comments, with counts kept at every step</span><span class="st">Done</span></li>
+      <li><span>Interviewed wishlist users about how they decide</span><span class="st">Done</span></li>
+      <li><span>Wrote the product spec and the seller-protection rules the AI must never break</span><span class="st">Done</span></li>
+      <li><span>Built Match Check and deployed it</span><span class="st">Live</span></li>
+    </ul>
+  </section>
+
+  <div class="chapters">
+
+  <section class="chapter" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">The question</h2></div>
+    <div class="prose">
+      <p>Why do wishlisted fashion items so often never get bought, and what would help a shopper decide inside Myntra instead of leaving to decide somewhere else?</p>
+      <p>The measure I worked towards: 30-day wishlist-to-purchase conversion, the share of users who buy at least one item within 30 days of saving it.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">How I found out</h2></div>
+    <div class="prose">
+      <p>The discovery engine collects public feedback, keeps only what is about the wishlist-to-purchase journey, then tags each piece against a fixed set of frictions with a severity and a confidence score.</p>
+      <figure class="funnel">
+        <figcaption>From reviews and comments to the analysis base (bar length on a log scale)</figcaption>
+        <ol>
+          <li style="--w:100%"><span class="row"><span>Play Store reviews and YouTube comments collected</span><b>6,985</b></span><span class="bar"></span></li>
+          <li style="--w:77%"><span class="row"><span>About the wishlist (13.0% pass rate)</span><b>910</b></span><span class="bar"></span></li>
+          <li style="--w:77%"><span class="row"><span>Tagged</span><b>909</b></span><span class="bar"></span></li>
+          <li class="last" style="--w:71%"><span class="row"><span>High-confidence stories (confidence 0.6 or more)</span><b>516</b></span><span class="bar"></span></li>
+        </ol>
+      </figure>
+      <p>A cheap model (Claude Haiku 4.5) judged relevance; a stronger one (Claude Sonnet 5) did the tagging. Reddit, the App Store, X and Instagram were dropped: API access rules, an empty collection run or no legitimate free access. Every quantitative finding uses the 516 high-confidence stories as its base.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">What the evidence says</h2></div>
+    <div class="prose">
+      <div class="table-scroll" style="margin-top:0">
+        <table class="datatable">
+          <caption>Frictions ranked by opportunity score (severity × confidence, summed)</caption>
+          <thead><tr><th scope="col">Friction</th><th scope="col" class="num">Score</th><th scope="col" class="num">Stories</th><th scope="col" class="num">Play Store</th><th scope="col" class="num">YouTube</th></tr></thead>
+          <tbody>
+            <tr><td>Value for money</td><td class="num">325.0</td><td class="num">257</td><td class="num">35</td><td class="num">222</td></tr>
+            <tr><td>Fit and size</td><td class="num">170.2</td><td class="num">120</td><td class="num">8</td><td class="num">112</td></tr>
+            <tr><td>Is the listing genuine</td><td class="num">158.7</td><td class="num">99</td><td class="num">24</td><td class="num">75</td></tr>
+            <tr><td>Can I trust the reviews</td><td class="num">30.8</td><td class="num">22</td><td class="num">6</td><td class="num">16</td></tr>
+            <tr><td>Size out of stock</td><td class="num">30.5</td><td class="num">20</td><td class="num">5</td><td class="num">15</td></tr>
+            <tr><td>Price changed</td><td class="num">20.5</td><td class="num">15</td><td class="num">4</td><td class="num">11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Value is about confidence, not discount</h3>
+      <p>A separate pass split the 257 value stories: 145 (56.4%) compare quality, fabric or stitching to judge whether a price premium is worth it; 62 (24.1%) say the same item is cheaper elsewhere; 50 (19.5%) are ambiguous.</p>
+      <h3>Different doubts, different intent</h3>
+      <p>Fit worries lean towards genuine intent (77 on a shortlist against 43 unclear), while doubts about whether a listing is genuine lean the other way (20 against 79).</p>
+      <h3>What public data can't show</h3>
+      <p>People post when something goes wrong, not when they save something, so the engine can't explain why people wishlist, and almost nothing shows up about simply forgetting a saved item. Interviews filled the gap: every interviewee left Myntra to resolve their doubt, checking style codes, comparing prices on other apps, trying items on in a store or asking friends.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">Where a product can help</h2></div>
+    <div class="prose">
+      <p>Each reason a shopper leaves Myntra maps to one thing the product has to do inside the app.</p>
+      <div class="table-scroll">
+        <table class="datatable">
+          <caption>Off-app exits and the module that replaces each one</caption>
+          <thead><tr><th scope="col">Why they leave</th><th scope="col">What answers it</th></tr></thead>
+          <tbody>
+            <tr><td>Searching the style code to check it's genuine</td><td>Trust and verification</td></tr>
+            <tr><td>Cross-checking the price on other marketplaces</td><td>Cost per wear</td></tr>
+            <tr><td>Trying it on in a store: "will this work for me?"</td><td>Match Check assessment</td></tr>
+            <tr><td>Screenshotting it to friends on WhatsApp</td><td>Inner Circle vote</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">What I built</h2></div>
+    <div class="prose">
+      <p>Match Check is a mobile-first web prototype. From a saved item, the shopper says what it's for, how often they expect to wear it and what their main doubt is. The result screen shows:</p>
+      <ul>
+        <li><strong>Trust and verification</strong>, from data, with no AI.</li>
+        <li><strong>Why it could work for you</strong> and <strong>things to consider</strong>, each tied to evidence the shopper can open.</li>
+        <li><strong>What remains unclear</strong>, where the evidence is thin.</li>
+        <li><strong>Cost per wear</strong>, updating live as they change how often they'll wear it.</li>
+      </ul>
+      <p>If they're still unsure, they can send one item to friends, who vote without logging in, and then come back to decide.</p>
+      <h3>Rules that protect sellers</h3>
+      <p>Myntra is a marketplace, so sellers are customers too. The product never calls an item bad, overpriced or fake. Every concern is phrased as a condition ("if low maintenance matters to you, note this is dry-clean only"), and trust is affirmed or left out, never questioned.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">Limits and next steps</h2></div>
+    <div class="prose">
+      <p>Product and review data in the prototype is illustrative. The engine's sources are Play Store reviews and YouTube comments only, and its stage breakdown is partly shaped by the tagging prompt. The next step is a five-person test against a set bar: four complete the flow unaided, three say it reduced their need to leave Myntra, three reach a clearer decision, and none read it as Myntra attacking the seller.</p>
+      <h3>Everything behind this page</h3>
+      <ul class="links-list">
+        <li><a href="https://scraper-spd2.vercel.app/">Discovery dashboard: pipeline, opportunity table and evidence browser</a></li>
+        <li><a href="https://myntra-match-check-rho.vercel.app/">Match Check (live MVP)</a></li>
+        <li><a href="https://github.com/sahildhurat/Grad-Proj_Scraper">Discovery engine code</a></li>
+        <li><a href="https://github.com/sahildhurat/gradprojectmyntra">Match Check code</a></li>
+      </ul>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#work"><span>Back to</span>All work</a>
+    <a href="../projects/luxetravel.html"><span>Next</span>LuxeTravel AI</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+      <p class="disclaimer">Concept work. Not affiliated with Myntra. Product and review data in the prototype is illustrative.</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

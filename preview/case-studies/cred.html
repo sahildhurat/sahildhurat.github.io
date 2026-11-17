@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRED — Sahil Dhurat</title>
+<meta name="description" content="A once-a-month product (credit card bills) trying to become a daily super app.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#case-studies" aria-current="page">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#case-studies">Case studies</a> / 12 · CRED</p>
+      <h1 id="case-title">CRED</h1>
+      <p class="kind-line">Product teardown</p>
+      <p class="lede">Product teardown — UX &amp; onboarding friction analysis and business-pivot strategy</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1vigNym51adtElAeXyNW3fnwuIkvLwiT5/view?usp=sharing">Deck</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The call</h2>
+      <p>Chasing daily use erodes exclusivity, CRED's only lasting moat. Win on timing and value per transaction instead: a calmer home screen, value-first onboarding and a premium UPI play.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">TL;DR</h2></div>
+    <div class="prose">
+<ul><li><strong>The setup</strong> — CRED is a once-a-month product (credit-card bill payment) trying to become a daily super app. Every product launched since 2021 answers one question: how do we get the same premium user to transact more often?</li><li><strong>The insight</strong> — That low-frequency-vs-high-frequency conflict is the root cause of nearly every UX and onboarding problem, and chasing daily frequency erodes the exclusivity that is CRED's only moat.</li><li><strong>The call</strong> — Stop competing on frequency and rates. Win on timing and per-transaction value: a minimalist home, value-first onboarding, contextual credit, and a premium UPI pivot.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">Thesis</h2></div>
+    <div class="prose">
+<p>CRED is a low-frequency product trying to become a high-frequency super app — and that single contradiction is the root cause of nearly every problem in its UX. The fix isn't more products; it's the discipline to say no.</p>
+<h3>Context &amp; the tension</h3>
+<p>Founded in 2018 in Bengaluru by Kunal Shah (previously FreeCharge), CRED is a members-only fintech that rewards India's most creditworthy users for paying on time. It has raised over $1B, most recently a $72M round led by GIC in May 2025 at about $3.6B (down from $6.4B in 2022), with ₹2,735 Cr FY25 revenue (+16% YoY), a ₹298 Cr operating loss narrowing fast (down 51% YoY), and 12.6M monthly transacting users (+14.5%). Over 90% of revenue comes from lending, payments, and insurance; the rest from commerce (Store), travel (Escapes), and wealth (Kuvera, acquired 2024).</p>
+<p>The core idea runs counter to every growth playbook: CRED turns users away. The 750+ credit-score gate isn't a feature — it's the entire brand architecture. It creates a self-selecting premium base, gives CRED the highest average transaction value among major fintechs (₹3,700/txn), builds a data moat that lending and insurance partners pay a premium to access, and makes acceptance feel like an achievement before the app has done anything.</p>
+<p>The tension: CRED is a low-frequency product — bill payment happens once a month — trying to become a high-frequency super app. Every product since 2021 answers one business question: <em>how do we get the same premium user to transact more often?</em> That conflict between "exclusive rewards club" and "daily super app" is the root cause of nearly every UX and onboarding problem the teardown diagnoses. Users hire CRED to simplify their finances; the strategy adds complexity, and every new surface widens the gap.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">The Insight</h2></div>
+    <div class="prose">
+<p>Exclusivity is the product, not a constraint — and the way users actually move through CRED shows exactly where the strategy goes wrong. Users download CRED for the <strong>emotional job</strong> (rewards and recognition), retain on the <strong>functional job</strong> (consolidated bill payment), with the <strong>social job</strong> (status) reinforced passively. The implication is precise: onboarding should deliver the emotional payoff early, then establish the functional habit.</p>
+<p>CRED does the opposite. It extracts trust — SMS access, card details, a bill payment — before it has shown why that trust is worth giving, so the aha moment (understanding what rewards are actually worth) arrives at step 7 of 9, after three trust-heavy asks. And because the super-app push borrows frequency logic from mass-market apps that is incompatible with a premium, low-frequency product, every daily-frequency play (UPI volume, generic lending) erodes the one thing CRED owns. The strategic drift isn't a side-effect — it's the core problem.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">Approach — The Method</h2></div>
+    <div class="prose">
+<p>A seven-section teardown grounded in research, brand &amp; business analysis → target user &amp; JTBD → onboarding audit → what's working → what's broken → recommendations → success metrics.</p>
+<p>The JTBD framing (functional / emotional / social) is paired with the entry pattern I saw firsthand as a member — enter for rewards, stay for bill payment — which tells you where onboarding should focus. The onboarding flow was mapped step by step: nine steps, ~5.5-minute time-to-value, friction graded at each stage. Three high-friction breakpoints stand out — SMS-parsing permission requested before any value is shown (the biggest drop-off), a first-payment prompt before the reward is understood, and a home dashboard dumping 6+ features with no hierarchy.</p>
+<p>The gaps are diagnosed against named heuristics so the critique is mechanism, not taste: home clutter as a Hick's Law / Progressive Disclosure / visual-hierarchy failure; opaque CRED coins as a Mental Accounting failure (an unquantified reward gets discounted as "play money"); and a trust-before-value onboarding sequence. The lens applied to every surface: does this serve exclusivity, or erode it?</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">Decisions &amp; Tradeoffs</h2></div>
+    <div class="prose">
+<p><strong>The unifying diagnosis: a strategy-product disconnect.</strong> The business strategy says "become a super app with daily frequency"; the product identity says "be an exclusive, minimal, high-trust experience." These pull the UX in opposite directions, and the home screen is where the tension explodes. Five interconnected problems all trace to this one root: home clutter, reversed onboarding, opaque coins, a UPI misfit, and lending that misfires on its own user.</p>
+<p>Four prioritised recommendations — ordered by effort-to-impact, each independently testable:</p>
+<ul><li><strong>P0 — Minimalist home screen</strong> <em>(medium effort, very high impact).</em> Three zones only: the bill due as the hero → coins shown in ₹ → one rotating contextual nudge, everything else behind a discoverable menu. The brand argument: a five-star hotel lobby, calm and oriented — not a shopping-mall atrium.</li><li><strong>P1 — Value-first onboarding</strong> <em>(low effort, high impact).</em> Three pre-gate screens (social proof → coin value in ₹ → an aspirational score check) <em>before</em> any permission is requested. Reward revealed, trust earned, then permission asked.</li><li><strong>P2 — Contextual credit engine</strong> <em>(high effort, very high impact).</em> Lending embedded at the moment of purchase intent (Escapes checkout, Store cart, bill anomaly), pre-approved on CRED's own spend data — zero CAC per loan.</li><li><strong>P3 — Premium UPI pivot</strong> <em>(medium effort, high impact).</em> This resolves the UPI misfit rather than abandoning it: if CRED keeps UPI, the only brand-consistent version is premium — curated luxury merchants, 3× coin multipliers, and a high average transaction value (target ₹4,500+), not chai-stall volume.</li></ul>
+<p><strong>The central call — and the path rejected.</strong> Don't fight a rate war (CRED loses to HDFC/ICICI on price, and 750+ users already hold cheaper pre-approvals; generic "Get ₹2L Now" banners feel predatory to a segment that chose CRED for restraint). And don't chase mass UPI volume (CRED entered four years late; ₹40-purchase coins are meaningless to a ₹20L earner; every push moves CRED closer to "another payments app"). The reframe: <strong>timing beats pricing, and value beats volume.</strong> Embed 0%-interest split-pay at the moment of aspiration so debt reads as a member privilege; make UPI a premium status object. Same revenue logic, opposite brand effect.</p>
+<p><strong>The principle:</strong> every feature must serve exclusivity or it's drift. Restraint <em>is</em> the strategy — knowing what to say no to, not a limitation on growth.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">Outcome, validation &amp; what's next</h2></div>
+    <div class="prose">
+<p><strong>Success metrics — causal, time-bound, no vanity metrics:</strong></p>
+<ul><li><strong>P0 (home)</strong> — North Star: Time-to-First-Action ↓30% in 60 days; supporting: bill-payment completion +15%, home-screen bounce ↓25%.</li><li><strong>P1 (onboarding)</strong> — completion +20% in 30 days, validated by A/B test at 95% confidence; D7 retention +10%; first-month coin redemption +25%.</li><li><strong>P2 (contextual credit)</strong> — conversion +30% vs standalone CTR; credit NPS 50+ (vs industry 20–30); lending revenue/user +20% in 6 months.</li><li><strong>P3 (premium UPI)</strong> — average transaction value up to ₹4,500; MTU stability maintained.</li></ul>
+<p><strong>Anti-metrics — what CRED should stop optimising for</strong> (the discipline, and the most on-thesis part of the analysis): total sign-ups (a leaky bucket if onboarding completion is low), coins issued (vanity if unredeemed — unredeemed coins are psychological debt, not rewards), and UPI transaction <em>volume</em> (a race CRED can't win; value per user is the real edge). Portfolio health is watched on value, not volume — MTU toward 15M, revenue per user, UPI value vs volume, and NPS held at 60+.</p>
+<p><em>(Business stats are sourced — CRED FY25 report, Inc42, Entrackr, ET, NPCI. All target figures are projected outcomes and category benchmarks, not measured CRED results — labelled as such.)</em></p>
+<p><strong>Takeaway:</strong> for a premium product, restraint is the strategy. CRED's moat was never its features — it's the discipline to say no. The super app is the threat, not the growth story; the win isn't making the same premium user transact <em>more often</em>, it's making them worth <em>more</em>.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#case-studies"><span>Back to</span>All case studies</a>
+    <a href="../case-studies/strava.html"><span>Next</span>Strava</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI News — Sahil Dhurat</title>
+<meta name="description" content="Follow the AI topics you care about and see each story once, not five times from five outlets.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects" aria-current="page">Projects</a>
+      <a class="hide-sm" href="../#case-studies">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#projects">Projects</a> / 08 · AI News</p>
+      <h1 id="case-title">AI News</h1>
+      <p class="kind-line">De-duplicated AI news feed</p>
+      <p class="lede">AI news app. Pick the AI topics you care about, and it shows you the latest stories on each — without repeating the same story over and over. You can save articles to read later and mark the ones you've read.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://ai-newss-theta.vercel.app/">Live app</a>
+        <a class="btn" href="https://github.com/sahildhurat/AI-News">Code</a>
+        <a class="btn" href="https://drive.google.com/file/d/1qgCDFpPOIgjYHsn8h9T3lcIkW_0Fgm0N/view?usp=sharing">Full report</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The call</h2>
+      <p>The database is the product. News is pulled in the background and read from storage, which is what makes de-duplication and speed possible.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter boxed" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">The Problem</h2></div>
+    <div class="prose">
+<p>Knowledge workers who need to stay current on AI are drowning in volume and duplication — not starved for sources. The cost was never <em>finding</em> AI news; it's the time and cognitive load of filtering an overwhelming, highly redundant stream down to what actually matters to <em>them</em>. The numbers make the volume concrete: AI research alone produced over 242,000 publications in 2023 (Stanford HAI AI Index), arXiv absorbs roughly 24,000 preprints a month, and public directories track 47,000+ AI tools. In a 2,500-person knowledge-worker survey (Adaptavist, 2026), nearly half reported struggling with the sheer volume of AI information, and tech professionals named keeping pace with AI their #1 concern going into 2026 (41%, ISACA). The real pain isn't access — it's <em>overlap</em>: five AI newsletters mostly cover the same lead stories every day. So a good product here competes on filtering and curation, not on access. (I'm a user of this problem myself — I have to track AI relentlessly.)</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">What it does</h2></div>
+    <div class="prose">
+<p>AI News lets a user follow a focused set of AI sub-topics and reads back a clean, de-duplicated feed of what's actually new in each.</p>
+<p>Live topics -</p>
+<ul><li><strong>AI Agents</strong></li><li><strong> Models &amp; Research </strong></li><li><strong>Policy &amp; Safety </strong></li><li><strong>Business &amp; Funding </strong></li><li><strong>Tools &amp; Products </strong></li><li><strong>Hardware &amp; Chips</strong></li></ul>
+<p>The feed is scannable and fast, sorted by recency, with topic chips and a one-click topic filter ("show me only Policy"). On top of the shared feed sits each user's own layer: <strong>follow / unfollow topics</strong>, <strong>save for later</strong>, <strong>mark as read</strong>, and a dedicated <strong>Saved</strong> view.</p>
+<p>Two users it's built for:</p>
+<ul><li><strong>The staying-sharp professional</strong> — a PM, founder, or consultant who has ten minutes in the morning and needs the AI signal for their role without wading through the same five rewritten stories.</li><li><strong>The focused learner</strong> — someone going deep on one slice (agents, AI policy, open models) who wants a clean topic-scoped feed and a way to save things and not lose track of what they've seen.</li></ul>
+<p>The two features that make it more than an RSS reader: <strong>per-topic de-duplication</strong> (you never see the same story five times) and <strong>deliberately tuned topic relevance</strong> (each topic is a curated query, not a lazy keyword).</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">Key decisions &amp; tradeoffs</h2></div>
+    <div class="prose">
+<p><strong>The defining call — ingestion ≠ reads.</strong> Making the database the product (not a live API passthrough) is the decision the whole architecture rests on: it's what makes de-duplication, speed, and ranking control possible at all.</p>
+<p>Scope was cut deliberately to keep V1 shippable, and each cut is a stated V2+ item: <strong>user-created custom topics/queries</strong>, <strong>AI-generated article summaries</strong> (an LLM call per article — tempting, but adds cost and latency, and is the natural "Claude-in-the-app" sequel), <strong>multi-source blending</strong> (adding The Guardian for depth on top of GNews's breadth), and an <strong>email digest</strong>. Naming these as conscious deferrals, not omissions, is the point.</p>
+<p>Two trades made with eyes open:</p>
+<ul><li><strong>Cron cadence vs. rate limit.</strong> GNews's free tier allows ~100 requests/day; six topics every 30 minutes would blow past it, so the ingestion cadence is deliberately tuned (hourly / batched) — a documented trade rather than an accident.</li><li><strong>Title-hash de-dup over embeddings.</strong> Hashing a normalised title catches exact and near-exact duplicates but not paraphrased rewrites of the same story. That's the right V1 call (simple, fast, no model dependency); semantic de-duplication with embeddings is a strong, scoped V2.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">How I built it</h2></div>
+    <div class="prose">
+<p>The stack is intentionally lean so the interesting decisions stay visible: Next.js (App Router) for both server and client, Supabase (Postgres + Auth) as the managed database and login, the GNews API as the live source (server-side only), and Vercel Cron for scheduling — all hosted on Vercel.</p>
+<h3>The keystone: separate ingestion from reads</h3>
+<p>The single most important architectural decision is that <strong>AI News never calls the live news API on a page load.</strong> Calling GNews on every read would burn the rate limit, expose its latency to users, and — most importantly — leave nowhere to de-duplicate. Instead, a background job ingests, de-duplicates, and persists articles, and the app reads exclusively from the database. The live API becomes a <em>background data source</em>; the <strong>database is the actual product.</strong> That buys fast reads, a single place to de-duplicate, resilience to API hiccups, and full control over ranking.</p>
+<figure class="diagram"><img src="../assets/img/ainews-architecture.png" width="634" height="305" alt="AI News architecture: a scheduled job pulls stories from the news API into the database, and the app reads only from the database."></figure>
+<h3>The product decision that defines feed quality: query design</h3>
+<p>This is where the PM judgement lives, and it's treated as a feature, not plumbing. A lazy single keyword (<code>AI</code>) pulls in garbage — Allen Iverson, Adobe Illustrator, Air India. So every topic maps to a <strong>curated boolean query</strong> — e.g. Agents → <code>"AI agents" OR "agentic" OR "autonomous agents"</code> — with a global AI filter OR-ing together strong anchors (<code>"artificial intelligence" OR "machine learning" OR "large language model" OR OpenAI OR Anthropic …</code>). Defining the topic well is what keeps the feed high-signal; getting it wrong is the fastest way to poison the product.</p>
+<h3>The de-duplication engine</h3>
+<p>On ingestion, each article's title is normalised (lowercased, punctuation and whitespace stripped) and hashed into a <code>content_hash</code>, with a <strong>database-level uniqueness constraint</strong> on that hash (and on <code>url</code>) as the hard defence. If the hash already exists, the insert is skipped. Because Vercel Cron can occasionally misfire and run twice, the insert uses an upsert (<code>onConflict</code>) so concurrent runs can't create duplicates. Two refinements came straight out of edge-case analysis: hashing <strong>title + source + day</strong> rather than title alone (so a generic recurring headline like "AI Weekly Update" from different publishers isn't wrongly collapsed), and stripping <strong>all</strong> non-alphanumeric characters before hashing (so a straight quote vs a curly quote — "AI's" vs "AI’s" — doesn't slip a duplicate through).</p>
+<h3>Data model &amp; security</h3>
+<p>Five tables: <code>topics</code> (slug, label, the tuned <code>query_terms</code>), <code>articles</code> (with the unique <code>content_hash</code> and <code>url</code>), <code>article_topics</code> (many-to-many, since one article can hit several topics), <code>user_follows</code>, and <code>saved_articles</code> (with a <code>saved | read</code> status). The GNews key lives only in a server-side env var, used only inside <code>/api/ingest</code> — never in the client bundle. Supabase Row-Level Security ensures a user can only ever read or write their own follows and saves. The build ran in testable phases: schema + seeded topics → the ingestion/de-dup route → manual test, then wire the cron → the read-only feed UI → auth → follows + saves → polish and deploy.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">Challenges &amp; what's next</h2></div>
+    <div class="prose">
+<p>The hard part of a live-data product is everything that happens when the data source misbehaves — and AI News is built to degrade gracefully rather than break. If GNews hits a rate limit (429) or outage (5xx), the ingest route catches it and exits cleanly while the frontend keeps serving the last good data from Postgres — users see slightly stale news, never an error. Malformed API responses are handled with optional chaining and fallbacks (a placeholder image, an empty description). On the product side: a new user with no followed topics gets a purpose-built onboarding empty state instead of a blank dashboard; an expired magic link or a session that lapses mid-save is caught and redirected with a clear message rather than a silent failure; and the feed ends on a clean "you've caught up" rather than an infinite spinner. Two security edges are closed deliberately — the <code>/api/ingest</code> route is protected by a secret header (<code>CRON_SECRET</code>) so no one can ping it to burn the GNews quota, and Row-Level Security stops any user from reading or writing another user's data.</p>
+<p><strong>What's next:</strong> semantic de-duplication with embeddings (to catch paraphrased rewrites, not just near-identical titles); user-defined custom topics; per-article AI summaries as a "Claude-in-the-app" layer; and a weekly email digest. Success is measured by a curation-centric north star — <strong>Weekly Active Curators</strong>: users who in a 7-day window follow at least one topic <em>and</em> save or read at least one article — with duplicate-article rate and irrelevant-article hides as the counter-metrics that tell me if the query design is drifting.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#projects"><span>Back to</span>All projects</a>
+    <a href="../case-studies/rapido.html"><span>Next</span>Rapido</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

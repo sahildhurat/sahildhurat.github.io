@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding the photo you remember — Sahil Dhurat</title>
+<meta name="description" content="Discovery research on 41,006 public posts about failed photo searches, and The One Where, an MVP that finds photos through conversation.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work" aria-current="page">Work</a>
+      <a class="hide-sm" href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#case-studies">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#work">Work</a> / 02 · Google Photos</p>
+      <h1 id="case-title">Finding the photo you remember but can't describe</h1>
+      <p class="lede">People remember their photos accurately; the search box can't accept what they remember. I built a discovery engine over 41,006 public posts to find where photo search breaks, then built The One Where, an MVP that finds a photo through conversation instead of keywords.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://google-photos-tfep.vercel.app/">Try the MVP</a>
+        <a class="btn" href="https://github.com/sahildhurat/google-photos">MVP code</a>
+        <a class="btn" href="https://github.com/sahildhurat/attempt-2">Discovery engine code</a>
+      </div>
+    </div>
+    <figure class="shot wide">
+      <div class="phone"><img src="../assets/img/the-one-where.jpg" width="496" height="762" alt="The One Where answering a search for a cafe with yellow walls: it says it can't tell the matching photos apart, labels them all from the same moment, and shows them side by side."></div>
+      <figcaption>The One Where, on its curated demo library</figcaption>
+    </figure>
+  </section>
+</div>
+
+<div class="wrap">
+
+  <section class="short" aria-labelledby="short-title">
+    <div class="section-head"><div><h2 id="short-title" class="kicker" style="font:500 13px/1.4 var(--mono);letter-spacing:.09em;color:var(--cobalt)">In short</h2></div></div>
+    <div class="short-grid">
+      <ul>
+        <li>Recall isn't the bottleneck. The engine found 554 things people remembered about a photo against 26 genuine memory failures, about 21 to 1.</li>
+        <li>People describe what is in the photo, and that is exactly what search fails on most. Content description is the largest kind of cue (140 of 497), and text and keyword search is the largest breakdown (37 of 164).</li>
+        <li>The One Where narrows to a few photos for you to recognise, and says out loud when it can't tell two apart instead of guessing.</li>
+      </ul>
+      <div class="insight-card"><p class="kicker">The insight</p><p>Recognise beats describe: show a few, let people pick.</p></div>
+    </div>
+    <h3 style="margin-top:44px;font:500 13px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)">What I did</h3>
+    <ul class="tasks" style="margin-top:14px">
+      <li><span>Built a discovery engine over 41,006 public posts, with counts and validation at every step</span><span class="st">Done</span></li>
+      <li><span>Pulled 554 recall cues from 720 retrieval stories, each tied to the user's exact words</span><span class="st">Done</span></li>
+      <li><span>Turned the findings and user research into four design principles</span><span class="st">Done</span></li>
+      <li><span>Built The One Where, with a demo library and an upload mode for your own photos</span><span class="st">Live</span></li>
+    </ul>
+  </section>
+
+  <div class="chapters">
+
+  <section class="chapter" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">The question</h2></div>
+    <div class="prose">
+      <p>People hunt for photos they clearly remember and still can't find them. I wanted to know where retrieval actually breaks: in people's memory, or in what the product lets them say.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">How I found out</h2></div>
+    <div class="prose">
+      <p>I built a discovery engine that reads public posts where people describe hunting for a photo, then pulls out what they remembered, what they were looking for and where search broke. Every cue is tied to the exact words it came from.</p>
+      <figure class="funnel">
+        <figcaption>From public posts to analysed stories (bar length on a log scale)</figcaption>
+        <ol>
+          <li style="--w:100%"><span class="row"><span>Public posts collected</span><b>41,006</b></span><span class="bar"></span></li>
+          <li style="--w:84%"><span class="row"><span>Checked for relevance by AI</span><b>7,840</b></span><span class="bar"></span></li>
+          <li style="--w:65%"><span class="row"><span>Judged relevant</span><b>1,015</b></span><span class="bar"></span></li>
+          <li class="last" style="--w:62%"><span class="row"><span>Retrieval stories analysed</span><b>720</b></span><span class="bar"></span></li>
+        </ol>
+      </figure>
+      <div class="table-scroll">
+        <table class="datatable">
+          <caption>How much to trust each stage</caption>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Check</th></tr></thead>
+          <tbody>
+            <tr><td>Relevance gate</td><td>82.4% recall, 56.0% precision on 59 blind labels</td></tr>
+            <tr><td>Extraction</td><td>989 of 998 cues grounded to the user's exact words</td></tr>
+            <tr><td>Cue cleaning (970 to 554)</td><td>83.3% agreement on 30 blind labels</td></tr>
+            <tr><td>Cue categories</td><td>96.4% assignment consistency, consolidated by hand</td></tr>
+            <tr><td>Target categories</td><td>85.9% consistency after a rebuild from 62.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The whole run cost about $15 in compute.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">What the evidence says</h2></div>
+    <div class="prose">
+      <h3 style="margin-top:0">People type one word</h3>
+      <p>Of 124 search strings people quoted, 74 are a single word (60%) and 79% are one or two words. A documented product change now rewards detailed queries, so short searches started failing overnight.</p>
+      <h3>What people remember is what fails</h3>
+      <div class="table-scroll">
+        <table class="datatable">
+          <caption>What people remember: 497 assigned cues of 554</caption>
+          <thead><tr><th scope="col">Cue</th><th scope="col" class="num">Count</th></tr></thead>
+          <tbody>
+            <tr><td>Content description</td><td class="num">140</td></tr>
+            <tr><td>Date and time</td><td class="num">94</td></tr>
+            <tr><td>Person identity</td><td class="num">87</td></tr>
+            <tr><td>Search term used</td><td class="num">41</td></tr>
+            <tr><td>File identity</td><td class="num">35</td></tr>
+            <tr><td>Location</td><td class="num">32</td></tr>
+            <tr><td>Capture source</td><td class="num">31</td></tr>
+            <tr><td>Album or folder</td><td class="num">20</td></tr>
+            <tr><td>Occasion or event</td><td class="num">17</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>When memory fails, it fails on time</h3>
+      <p>Of 26 genuine memory gaps, 14 name what was missing, and 7 of those 14 are about when the photo was taken. Date is the second-largest thing people remember and the single largest thing they forget.</p>
+      <h3>Half of "I can't find it" isn't memory</h3>
+      <p>Of 61 cases where someone couldn't supply a detail: 26 were memory, 17 navigation (they couldn't find a feature or folder), 9 product (they remembered something the app can't search on) and 4 data loss.</p>
+      <h3>One in five hunts isn't for a photo</h3>
+      <p>Of 715 stated targets, 138 (19%) were not a photo at all: the Locked Folder, a shared album, Memories, or checking that something still exists.</p>
+      <h3>A sixth of people have no recourse</h3>
+      <p>25 of 158 workarounds record that nothing worked. 16 describe people building their own index, adding descriptions, renaming files and making albums, and several say it still failed.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">Where a product can help</h2></div>
+    <div class="prose">
+      <p>User research added what public posts can't show. The worst failure was a convincing wrong answer: one participant searched for a receipt, got the right provider and amount but the wrong year, and sent it.</p>
+      <p class="pull">"A convincing result makes me stop checking."</p>
+      <p>Every participant reached for another person; four messaged someone mid-search, and three got the date that way. And the same person described the same memory in 40 words when speaking, and two words when typing into a search box.</p>
+      <h3>Four principles for the build</h3>
+      <ul>
+        <li><strong>Offer recognition, not description.</strong> Narrow to a few photos and show them, instead of asking for a better query.</li>
+        <li><strong>Name what you can't distinguish.</strong> When several photos can't be told apart, say so and show all of them.</li>
+        <li><strong>Hedged details rank, never filter.</strong> "Maybe green chairs" moves a photo up; it never removes one.</li>
+        <li><strong>Memory is social.</strong> Let someone who was there help.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">What I built</h2></div>
+    <div class="prose">
+      <p class="pull">Retrieval is a conversation with someone who was there, not a query.</p>
+      <p>The One Where is a live web MVP. You say or type whatever you remember, and it narrows to a small set of photos to recognise, asking one question that splits them when it needs to. Voice input is built in, because speaking gives it far more to work with.</p>
+      <ul>
+        <li><strong>It admits a limit.</strong> If photos from the same moment can't be told apart, the code shows all of them, and the model can say "I can't tell these apart from what I have."</li>
+        <li><strong>A side-by-side with classic search.</strong> Literal keyword search on the same library returns nothing for most real queries, which reproduces the documented failure.</li>
+        <li><strong>Every search leaves something behind.</strong> When you confirm a photo, your own words are saved against it, so the next search is easier.</li>
+        <li><strong>Ask a friend.</strong> When a search stalls, it writes one short question for someone who was there, and their answer re-ranks the photos. If two people remember it differently, it shows both instead of picking a side.</li>
+        <li><strong>Your own photos.</strong> An upload mode describes 30 to 50 of your own photos so the idea can be tested on a real memory. Images stay in your browser, and a delete button clears everything.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">Limits and next steps</h2></div>
+    <div class="prose">
+      <p>Public forum posts come from people who failed and went looking for help, so they show the shape of retrieval failure, not how common it is. The relevance gate over-includes, so stage counts are upper bounds, and some categories were consolidated by AI without a human check. The demo runs on a curated library. The next test is the one the upload mode was built for: can someone find a photo of their own that they previously tried and failed to find?</p>
+      <h3>Everything behind this page</h3>
+      <ul class="links-list">
+        <li><a href="https://google-photos-tfep.vercel.app/">The One Where (live MVP)</a></li>
+        <li><a href="https://github.com/sahildhurat/google-photos">The One Where code</a></li>
+        <li><a href="https://github.com/sahildhurat/attempt-2">Discovery engine code</a></li>
+      </ul>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#work"><span>Back to</span>All work</a>
+    <a href="myntra.html"><span>Next</span>Myntra</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+      <p class="disclaimer">Concept work. Not affiliated with Google. The demo library uses stock photos with invented names.</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

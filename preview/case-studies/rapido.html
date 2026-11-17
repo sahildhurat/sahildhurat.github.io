@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapido — Sahil Dhurat</title>
+<meta name="description" content="Rapido earns two different ways (commission on bikes, subscriptions on autos and cabs), so one GMV number misreads the business.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#case-studies" aria-current="page">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#case-studies">Case studies</a> / 10 · Rapido</p>
+      <h1 id="case-title">Rapido</h1>
+      <p class="kind-line">Metrics and dashboard</p>
+      <p class="lede">Designing a metric system for a marketplace that monetises its supply, not its rides</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://sahildhurat.github.io/Rapido_Dashboard/">Interactive dashboard</a>
+        <a class="btn" href="https://drive.google.com/file/d/1CsDw8NSYSGovo_aSEPP8B-euRCRor7dQ/view?usp=sharing">Deck</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The call</h2>
+      <p>North Star is weekly fulfilled rides, kept honest by contribution per fulfilled ride. When growth doesn't pay, rebalance supply by zone rather than raise the fee.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">TL;DR</h2></div>
+    <div class="prose">
+<ul><li><strong>The setup</strong> — Rapido monetises its supply two different ways (commission on bikes, subscription on autos/cabs), so a single GMV number misreads the business.</li><li><strong>The insight</strong> — North Star = weekly fulfilled rides; the bridge metric = contribution per fulfilled ride</li><li><strong>The call</strong> — when growth doesn't pay, rebalance supply by zone — don't hike the fee</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">Context &amp; the tension</h2></div>
+    <div class="prose">
+<p>Rapido is India's most distinctive mobility platform — not its largest. It's multi-modal by design, winning on affordability and two-wheeler density, increasingly in the markets Uber and Ola underserve. ₹934 cr operating revenue in FY25 (+44% YoY), a $3 bn valuation (Series F, May 2026), 400+ cities, 9M captains and partners, and a ₹258 cr net loss that narrowed ~30%.</p>
+<p>The tension: every standard marketplace runs on one logic — GMV × take rate. Rapido split its monetisation, so its two ride segments scale on different axes. Bikes are the original, highest-volume product, earning a ~15–20% commission per ride and making up over half of total ride volume. Autos and cabs run on zero-commission SaaS — captains keep 100% of fares, and Rapido earns a subscription instead (autos ₹9–29/day; cabs ₹500/month, charged only after ₹10,000 is earned). The lever that grows one segment doesn't move revenue the same way in the other — which is exactly why an off-the-shelf framework misreads the business.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">The Insight</h2></div>
+    <div class="prose">
+<p>The North Star is <strong>weekly fulfilled rides — active riders × requests per rider × fulfilment rate</strong>. It's the one metric that holds across both monetisation logics.</p>
+<p>Why not the obvious candidates:</p>
+<ul><li><strong>GMV</strong> — maps to revenue only for bikes, and rewards higher fares, which contradicts the affordability wedge. A vanity metric here.</li><li><strong>Revenue </strong>— lags, and blends two logics with different cost structures into one opaque number.</li><li><strong>Raw rides / MAU</strong> — ignores monetisation and whether the core job was actually done.</li></ul>
+<p>Fulfilment requires a completed ride, so affordability and liquidity must both be present — that makes it structurally immune to the GMV trap. Frequency (requests per rider) is the direct read on the "default app" thesis: Rapido isn't winning a single ride decision, it's becoming the app a user opens regardless of occasion (bike when solo, auto or cab with family).</p>
+<p>The bridge metric is <strong>contribution per fulfilled ride</strong> — it links value creation to value capture, and it's the number that catches the moment ride growth stops paying.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">Approach — The System</h2></div>
+    <div class="prose">
+<p><strong>The metric tree </strong>(what the dashboard renders): weekly fulfilled rides decomposes into reach × frequency × fulfilment, which splits into marketplace liquidity (active riders, cohort retention, rides per rider, % multi-mode, fulfilment rate) and captains &amp; subscription (active captains, multi-homing rate, bikes → commission, auto/cab → paying captains × fee). Contribution per fulfilled ride sits at the base, linking value creation to capture.</p>
+<p><strong>Health metrics, in three clusters</strong></p>
+<ul><li><strong>Demand</strong> — cohort retention, rides per rider, activation. Catches growth that's all acquisition, no retention.</li><li><strong>Liquidity </strong>— the fulfilment funnel (match → accept → complete), ETA, unmet demand. Catches ride growth while matching quietly decays.</li><li><strong>Supply</strong> — multi-homing, utilisation, threshold-crossing rate, captain take-home. Catches a supply problem before it hits revenue.</li></ul>
+<p><strong>The marquee supply metric — multi-homing rate.</strong> Because captains price-compare app-by-app before accepting, multi-homing sets acceptance and ETA in real time. It's a leading indicator of liquidity, not a lagging churn statistic — and it's the number that most constrains Rapido's freedom to monetise. (This is the signal I could see directly as a rider.)</p>
+<p><strong>It's a loop, not a scorecard</strong>. A move on any single metric propagates. Captain take-home is the lead domino: when it falls, multi-homing rises, acceptance and ETA worsen, riders thin out — which closes back on take-home. That loop is Rapido's network effect, expressed as a system.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">Decisions &amp; Tradeoffs</h2></div>
+    <div class="prose">
+<p><strong>The diagnosis — when growth doesn't pay</strong>. A quarter closes looking like a win: fulfilled rides +18%, net revenue +5%, contribution per ride −11%. Value creation outran value capture — exactly the divergence the bridge metric was built to catch.</p>
+<p>The elimination path:<br>1. Growth is real — riders and frequency up, fulfilment flat.<br>2. Mix shift — auto/cab rides +35% vs bikes +8%.<br>3. Bike take rate steady, incentives flat — ruled out.<br>4. Fare is irrelevant — auto/cab revenue is decoupled from it.</p>
+<p><strong>Root cause: supply outran demand.</strong> Auto/cab captains were acquired faster than demand could feed them. The same demand spread across more captains means each gets fewer rides, so a growing share never crosses the ₹10,000 threshold and pays nothing — utilisation fell 55% → 44%. The milestone paywall, the engine's strength when captains are busy, becomes a revenue ceiling the moment they're not.</p>
+<p><strong>The call: rebalance supply — don't reprice it</strong>. Slow auto/cab captain acquisition in saturated zones; redirect supply to high-unmet-demand zones to lift utilisation back toward the ₹10,000 threshold.</p>
+<p><strong>The rejected path: the fee hike</strong>. Revenue and contribution jump green — but the North Star falls and multi-homing spikes on already-underused captains. A small revenue gain paid for in lost liquidity. Locally positive, globally negative.</p>
+<p><strong>Anti-metrics (the guardrails)</strong>. Numbers I'd deliberately refuse to optimise, because a single-minded push on the North Star would degrade them: contribution per ride, captain take-home, multi-homing rate, ETA &amp; fulfilment. The discipline isn't the list — it's the rule: a guardrail breach outranks the growth number.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">Outcome, validation &amp; what's next</h2></div>
+    <div class="prose">
+<p><strong>Deliverables</strong> - a 21-slide strategy deck in Rapido's black-and-yellow identity, and an interactive dashboard — drag two levers and the whole system recalculates through the feedback loop. The signature view: the North Star ticks up green while the bridge tile turns red, the one number that can't be gamed by volume.</p>
+<p><strong>Validation logic</strong> - Hypothesis: rebalancing supply lifts utilisation → threshold-crossing → contribution per ride, without raising multi-homing. Primary metric: contribution per fulfilled ride recovers to baseline within two quarters. Leading indicators (weekly): utilisation by zone up, threshold-crossing up, ETA stable, multi-homing flat. Decision rule: if leading indicators haven't moved in 6–8 weeks, treat it as demand saturation and pivot to demand generation. <em>(Dashboard figures are a simulation built to demonstrate the system, labelled as such — not reported Rapido internals.)</em></p>
+<p><strong>What's next</strong> - Near horizon: fix the leak — rebalance supply by zone, governed by utilisation and threshold-crossing. Mid horizon: raise the ceiling — deepen demand density so utilisation rises structurally, and push single-mode riders to a second mode to lift frequency and retention. Far horizon: new monetisation axes — financial services and advertising on a 9M-captain, high-frequency network, each adding a third revenue logic that reopens the North Star question.</p>
+<p><strong>Takeaway</strong> - never read the North Star without reading the bridge tile beside it.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#case-studies"><span>Back to</span>All case studies</a>
+    <a href="../case-studies/dunzo.html"><span>Next</span>Dunzo</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

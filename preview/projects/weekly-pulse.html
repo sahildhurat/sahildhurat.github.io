@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Pulse — Sahil Dhurat</title>
+<meta name="description" content="Reads a week of App Store and Play Store reviews and sends a one-page pulse: top themes, real user quotes and actions to take.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects" aria-current="page">Projects</a>
+      <a class="hide-sm" href="../#case-studies">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#projects">Projects</a> / 05 · Weekly Pulse</p>
+      <h1 id="case-title">Weekly Pulse</h1>
+      <p class="kind-line">Weekly app-review summary</p>
+      <p class="lede">Reads a week of App Store and Play Store reviews and sends a one-page pulse: top themes, real user quotes and actions to take.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://mcp-server-spd2.vercel.app/">Live app</a>
+        <a class="btn" href="https://github.com/sahildhurat/MCP-SERVER">Code</a>
+        <a class="btn" href="https://drive.google.com/file/d/1maYF9t5RX5iFdLFpICFcww_UE2t7fdqK/view?usp=sharing">Full report</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The call</h2>
+      <p>One fabricated quote would kill trust in the product, so every quote is checked against the original reviews before anything is sent.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter boxed" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">The Problem</h2></div>
+    <div class="prose">
+<p>Product and growth teams need to prioritise from real user signal but can't process a thousand raw reviews a week. Support teams need to align their messaging with what users are actually complaining about. Leadership wants a health check without drowning in noise.</p>
+<p>The failure isn't ignorance — it's format. Raw reviews are unreadable at volume; a star-rating dashboard is readable but empty. The useful artefact sits in between: <strong>themes, evidence, and actions, small enough to actually get read.</strong> In my banking product roles, this synthesis existed — as a manual, quarterly exercise that was stale on arrival. The product opportunity: make it weekly, automatic, and trustworthy enough that no human needs to re-check it before it goes to stakeholders.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">What it does</h2></div>
+    <div class="prose">
+<p>A live pipeline: type any app name into the <a href="https://mcp-server-spd2.vercel.app/">demo</a>, and about 70 seconds later a one-page weekly pulse exists — the <strong>top 3 themes</strong> users are talking about, <strong>3 verbatim user quotes</strong> as evidence, and <strong>3 concrete action ideas</strong> for product, support, or growth. The pulse publishes itself where stakeholders already live: it lands as a Google Doc with an email notification, delivered through MCP connectors.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">The product decisions that shaped it</h2></div>
+    <div class="prose">
+<ul><li><strong>The 250-word cap is the most important feature.</strong> Adoption of an internal report is a product problem: if the pulse takes more than two minutes to read, it stops being read by week three. So brevity is enforced as a hard constraint, not a style suggestion — the top <em>3</em> themes, not all of them; a one-pager, not a dashboard. I deliberately traded completeness for the thing that actually determines impact: whether busy people keep opening it.</li><li><strong>Verbatim quotes are a trust decision.</strong> The moment a stakeholder discovers one fabricated user quote, the entire artefact dies — not that week's pulse, the <em>product</em>. So the system verifies every quote against the original reviews before publishing, and rejects anything the AI paraphrased or invented. I treated the LLM as an untrusted component and put the trust guarantee in the pipeline, not the prompt. That principle — decide what the product must never do, then enforce it structurally — came directly from working in banking, where every customer-facing claim passes review.</li><li><strong>Delivery through Google Docs and Gmail is a distribution decision.</strong> A new dashboard is a new habit to build; a doc in the team's Drive and an email in their inbox is zero new behaviour. Meeting users in their existing workflow, via MCP connectors rather than custom integrations, was choosing adoption over control.</li><li><strong>Privacy is scoped in, not bolted on.</strong> Reviewer names, emails, and device IDs are scrubbed at the very first step, before any data reaches an AI model or an output document — because a voice-of-customer product that leaks customer identity is a contradiction.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">How it works (the short version)</h2></div>
+    <div class="prose">
+<p>Reviews from both app stores are pulled, cleaned, and anonymised; an LLM clusters them into themes stratified by sentiment (so a loud minority of angry users isn't drowned out by neutral noise); a fast drafting pass polishes the report and email; and MCP connectors publish to Docs and Gmail. Every AI output passes validation — structure, word count, and quote authenticity — before shipping. Stack: Python, Groq LLMs, FastMCP, React on Vercel, FastAPI on Railway.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">How I measured it</h2></div>
+    <div class="prose">
+<p>The launch gate was a live end-to-end evaluation: 51 real Spotify reviews across both stores, clustered into coherent themes, published to an actual Google Doc, email delivered — every acceptance criterion passed. If this ran as a real internal product, the metrics I'd track next are adoption metrics, not pipeline metrics: weekly open rate of the pulse, the number of action ideas that turn into roadmap items or support macro updates, and time-to-insight versus the manual process it replaces.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">What broke, and what it taught me</h2></div>
+    <div class="prose">
+<p>The pipeline was the easy part; <strong>the deployment configuration was the product risk.</strong> A round of failures traced to credentials and environment mismatches across the split frontend/backend hosting — invisible in local testing, fatal in production. The PM lesson: for AI products, "works in the demo" and "works for users" are separated mostly by unglamorous reliability work, and that work deserves roadmap space, not leftover time. The defensive layer — 22 documented edge cases, from empty review weeks to duplicate publishing — ended up larger than the happy path, which I now believe is the honest ratio for any AI product a team depends on.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c7">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">07</p><h2 id="c7">What I'd do next</h2></div>
+    <div class="prose">
+<p>Theme trend-lines across weeks (is "payments" growing or shrinking?), a platform-split view when iOS and Android sentiment diverge, and a feedback loop letting recipients rate action ideas — turning a one-way report into a prioritisation tool.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#projects"><span>Back to</span>All projects</a>
+    <a href="../projects/fundfacts.html"><span>Next</span>FundFacts</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

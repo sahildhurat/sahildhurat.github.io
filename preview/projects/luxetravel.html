@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuxeTravel AI — Sahil Dhurat</title>
+<meta name="description" content="Turns one sentence, typed or spoken, into a checked day-by-day itinerary and a spoken summary.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects" aria-current="page">Projects</a>
+      <a class="hide-sm" href="../#case-studies">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#projects">Projects</a> / 04 · LuxeTravel AI</p>
+      <h1 id="case-title">LuxeTravel AI</h1>
+      <p class="kind-line">Multi-agent travel planner</p>
+      <p class="lede">Turns one sentence, typed or spoken, into a checked day-by-day itinerary and a spoken summary.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://mas-murex-one.vercel.app/">Live app</a>
+        <a class="btn" href="https://github.com/sahildhurat/MAS">Code</a>
+        <a class="btn" href="https://drive.google.com/file/d/1XPAUpSlRdJYy_FxaLVp3qvbn7ibnwXRw/view?usp=sharing">Full report</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The call</h2>
+      <p>Every fact has exactly one owner. Two agents once produced confident, contradicting prices; the fix was a role change, not a better prompt.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter boxed" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">The Problem</h2></div>
+    <div class="prose">
+<p>A traveller types one sentence: <em>"Plan a 5-day trip to Dubai, $3,000 budget, love food and architecture, hate crowds."</em> Behind that sentence are five different jobs — understanding intent, researching the destination, sequencing realistic days, keeping the money honest, and checking that the final plan actually honours what was asked. Ask one AI to do all five at once and each degrades: it invents hotel prices, plans days that require teleporting across the city, and quietly forgets "hate crowds" by Day 3.</p>
+<p>The product bet: a <em>team</em> of specialised agents, each owning one job, produces a plan a user can actually trust — and travel is the perfect proving ground because failures are instantly visible to any reader. This was equally a learning bet: multi-agent products are where AI product management is heading, and I wanted first-hand judgement about when agents help, when they hurt, and what makes the difference.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">What it does</h2></div>
+    <div class="prose">
+<p>A live planner: one sentence in, and 15–30 seconds later a validated day-by-day itinerary comes out — activities clustered by neighborhood so days are walkable, a budget broken into categories with overspend flagged, crowd warnings on attractions that conflict with stated preferences, and a voice concierge that summarises the trip conversationally and answers follow-ups. Users can drag budget sliders to reallocate spend and trigger a re-plan. It works for any global destination.</p>
+<p>Under the hood: six agents — an orchestrator, three parallel specialists (research, logistics, budget), a reviewer, and a voice presenter — coordinated on a LangGraph pipeline.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">The product decisions that shaped it</h2></div>
+    <div class="prose">
+<ul><li><strong>Every fact gets exactly one owner.</strong> The defining decision came from a failure. Early on, the logistics agent invented exact hotel prices while the budget agent independently computed costs — two confident, contradictory sets of numbers. No prompt fixed it, because the problem was organisational, not technical: two team members owned the same deliverable. The fix was a role change — logistics describes price <em>ranges</em> only; budget alone produces final numbers. One fact, one owner. This is the insight I'd carry into any AI product role: <strong>multi-agent design is org design.</strong> Overlapping authority, an overzealous reviewer, no escalation path — these are team failure modes, and the fixes are a manager's fixes: clear ownership, calibrated review, bounded escalation.</li><li><strong>Nothing reaches the user without passing a quality bar.</strong> A review agent audits every draft against six user-relevant checks: right number of days, within budget (with a 5% tolerance so plans aren't rejected over trivia), matches stated preferences, avoids crowds as asked, physically realistic travel times, meals covered. This gate exists because the cost of shipping one absurd itinerary is the user's trust in every future one.</li><li><strong>Bounded retries, honest failures.</strong> When the reviewer rejects a plan, the system re-plans with the reviewer's notes — but at most twice. On the third failure it ships its best effort <em>with warnings attached</em> rather than looping forever or dying silently. That's a deliberate latency-versus-quality trade-off and a transparency decision: users can handle "here's the plan, with two caveats" far better than a spinner that never resolves.</li><li><strong>Calibrating the reviewer was product work.</strong> The first reviewer was too strict — rejecting good itineraries because one venue had medium crowds — which created retry loops and latency for zero user benefit. Tuning its tolerance was the same judgement call as calibrating any quality process: a quality bar that blocks everything is as broken as no bar at all.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">How it works (the short version)</h2></div>
+    <div class="prose">
+<p>The orchestrator parses the request into a strict structure (so garbage never enters the pipeline) and fans out to the three specialists, which run in parallel — total wait equals the slowest agent, not the sum. Their outputs are assembled, reviewed, and voiced. Resilience is layered in because a six-agent product multiplies every failure mode: automatic failover across multiple AI-provider keys when rate limits hit, cached data when live sources fail, and graceful degradation — if one specialist dies, the itinerary ships without that section instead of the whole product crashing. Stack: Python, LangGraph, Groq, FastAPI, Next.js, deployed on Vercel + Render.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">How I measured it</h2></div>
+    <div class="prose">
+<p>An automated end-to-end audit scored the system <strong>85/100</strong> — architecture and user experience graded strong, verification infrastructure flagged as the gap. Live testing validated the parts users feel: correct handling of a Mumbai request in rupees, natural voice responses, sub-30-second plans, and invisible recovery from a rate-limit failure that had previously killed a session mid-demo. After reviewer calibration, over 85% of plans passed quality review on the first attempt — the metric I treated as the product's health indicator, since every failed review is user-visible latency.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">What broke, and what it taught me</h2></div>
+    <div class="prose">
+<p>Mid-demo, the budget agent died: the AI provider's free daily quota ran out with the plan half-built, surfacing as a raw error to the user. The immediate fix was engineering (automatic key failover); the durable lesson was product economics: <strong>an agent team multiplies cost and quota with every member, so each new agent must justify itself.</strong> This system was <em>worse</em> than a single AI — slower, costlier, contradiction-prone — until the coordination problems were solved. The right question is never "can we add an agent?" but "which decision will this agent own that nobody else does?"</p>
+<p>I'll also name what the audit named: the distance data behind "walkable days" is still mocked, and test coverage trails the architecture. Those are the top of the roadmap, not footnotes — knowing your product's honest gaps is part of the job.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c7">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">07</p><h2 id="c7">What I'd do next</h2></div>
+    <div class="prose">
+<p>Real distance data first (it's the promise "your days are walkable" currently runs on credit), then live hotel pricing to replace estimates, saved trips, and a feedback loop from user edits — every slider drag and manual change is free training signal about what the planner gets wrong.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#projects"><span>Back to</span>All projects</a>
+    <a href="../projects/weekly-pulse.html"><span>Next</span>Weekly Pulse</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

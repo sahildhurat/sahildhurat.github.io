@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT voice input — Sahil Dhurat</title>
+<meta name="description" content="89% of students surveyed send WhatsApp voice notes daily, yet only 11% use ChatGPT&#x27;s voice input weekly. Primary research with a 38-student survey and 6 interviews.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#case-studies" aria-current="page">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#case-studies">Case studies</a> / 14 · ChatGPT voice input</p>
+      <h1 id="case-title">ChatGPT voice input</h1>
+      <p class="kind-line">Adoption study</p>
+      <p class="lede">Adoption case study — primary research, problem framing and solution design for voice input on ChatGPT mobile</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.figma.com/proto/nqnSDW9rDSXiiJatxFcLrt/ChatGPT?node-id=1-31&amp;p=f&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A31">Prototype</a>
+        <a class="btn" href="https://drive.google.com/file/d/1mVekJ1o_73i878aiSmYrm5hK3ZbXp1-4/view?usp=sharing">Report</a>
+        <a class="btn" href="https://drive.google.com/file/d/1Jqcy5GAsfVbZSHHMV6yszLKNnvy1zO1x/view?usp=sharing">Deck</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The fix</h2>
+      <p>Unbreak the mic entry point, add a preview before sending, and a Student Study Mode that makes voice feel like a study tool.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">TL;DR</h2></div>
+    <div class="prose">
+<ul><li><strong>The setup</strong> — Students aged 18–24 are ChatGPT's largest, most active mobile segment in India, and 89% of them send WhatsApp voice notes daily — yet only 11% use ChatGPT's voice input weekly.</li><li><strong>Why</strong> — The blocker isn't speech recognition. It's four compounding barriers: a broken UI entry point, a "ChatGPT = serious typing tool" mental model, a trust gap (you submit voice blind, with no preview), and discomfort speaking aloud in shared study spaces.</li><li><strong>The fix</strong> — Two layers: a UI redesign that unbreaks the mic, plus a Student Study Mode that reframes voice from informal novelty into a purposeful academic tool.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">Thesis</h2></div>
+    <div class="prose">
+<p>The problem was never speech recognition. Students already have the voice habit — 89% prove it on WhatsApp every day — but ChatGPT gives them no reason to use voice, no safe context to use it in, and no trustworthy first experience. Fix the entry point, name the context, show them it worked, and the habit follows.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">Context &amp; the tension</h2></div>
+    <div class="prose">
+<p>This is a voice-input adoption problem inside ChatGPT mobile, scoped to the Indian student market — and the market context matters, because India is already voice-first. Roughly 750M smartphone users, some of the world's cheapest data (~$0.10/GB), 89% of target students sending WhatsApp voice notes, 72% using YouTube voice search. Students 18–24 are ChatGPT's largest, most active, and fastest-growing mobile segment (92%+ use it only on mobile; 74% daily or weekly), and early voice habits in this cohort compound into lifetime loyalty.</p>
+<p>Here's the tension that defines the whole project: the same student who fires off ten WhatsApp voice notes a day will sit and type a long, multi-part question into ChatGPT. The voice behaviour exists everywhere except here. So this is emphatically <em>not</em> a "voice adoption problem" in India — the country doesn't have one. It's a ChatGPT-specific problem of discoverability, mental model, contextual usefulness, and first-use friction. The awareness-to-habit funnel makes the leak precise: 58% are aware voice exists, 34% have tried it, and only 11% use it weekly. The gap between knowing about voice and forming a habit is the entire problem to solve.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">The problem, precisely</h2></div>
+    <div class="prose">
+<p>Four structural barriers block adoption, and they compound — each one stops a different stage of the journey, so fixing only one changes nothing. Each is anchored to what students actually reported.</p>
+<ul><li><strong>A broken entry point (discovery).</strong> 49% never noticed the mic at all. It's small, secondary, and — worse — visually identical and adjacent to the audio-conversation button, with no label. Taps misfire into the wrong mode, manufacturing a bad first experience out of a simple mistake.</li><li><strong>The wrong mental model.</strong> Students file ChatGPT under "serious typing tool for real work," and voice under "casual, informal" — the WhatsApp register. So voice feels out of place on a study tool, even for students fluent in voice everywhere else. This blocks adoption <em>even after</em> discovery.</li><li><strong>A trust deficit.</strong> 61% believe typing is more accurate, and 29% specifically fear their Hinglish won't be understood. With no transcription preview, students submit voice blind — so a single bad result kills any second attempt.</li><li><strong>Environmental pressure.</strong> 57% use ChatGPT in libraries, classrooms, or shared spaces, where speaking aloud to an AI feels socially inappropriate. This affects <em>when</em> voice can be used, not whether — but it's a real, structural blocker.</li></ul>
+<p>The segmentation explains why students are the right wedge. Across five evaluated segments (students, career builders, working professionals, creators, mass-market utility), students win decisively: highest voice potential, mobile-first, highest frequency, the strongest early-habit compounding, and the largest addressable base. The other segments are lower-frequency, more formal, or less loyal. Solve voice for students first; the playbook extends outward later.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">How the problem was diagnosed</h2></div>
+    <div class="prose">
+<p>Four methods, used in sequence:</p>
+<ul><li>A <strong>MECE segmentation</strong> narrowed five candidate segments to the one wedge worth solving for.</li><li>A <strong>survey of 38 students plus 6 in-depth interviews</strong> (deliberately 68% Tier 2/3, to represent the non-metro student experience that's central to the problem) produced the awareness-to-weekly funnel and the barrier rankings.</li><li>A <strong>problem-framing canvas</strong> then mapped every root cause to the specific intervention meant to address it, so no barrier was left without an owner.</li><li>And <strong>competitive benchmarking</strong> against WhatsApp voice notes, Google Assistant, Gemini, and YouTube voice search showed exactly where ChatGPT lags — discoverability, contextual nudging, and first-use education — and surfaced an opening: no competitor has built a student- or academic-specific voice mode, so "voice for study" is an ownable category.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">The solution — and the calls behind it</h2></div>
+    <div class="prose">
+<p>The solution is two complementary interventions operating at different layers of the same problem. Neither works as well alone.</p>
+<p><strong>Layer 1 — the UI redesign (a prerequisite, not a feature).</strong> Move the audio-conversation waveform button out of the input bar into the overflow menu, killing the side-by-side ambiguity with the mic. Accent the mic with a tinted fill so it's unmistakably the primary action. Add a one-time first-use tooltip ("Tap to speak your question") and a 44px touch target to stop fat-finger misfires. The reason this <em>must</em> ship first: every other intervention sends students toward the entry point, and if tapping the wrong button still drops them into a live audio conversation, a "try voice" nudge actively makes things worse. Fix the door before inviting anyone through it.</p>
+<p><strong>Layer 2 — Student Study Mode (the differentiator).</strong> A named academic context that auto-triggers for student profiles in their first few sessions, or after they've typed 40+ words in a single message. It pairs a live transcription shown while speaking, a "Hindi + English both work" label that directly answers the Hinglish anxiety, an editable transcription-review card before anything is submitted (the single most important trust feature — it converts "submit blind" into "check, then send"), an earphones-detected privacy indicator ("Only you can hear this"), and a one-time speed proof after the first successful query ("You spoke in 5 sec — typing this would take ~38 sec").</p>
+<p><strong>The central decision — why this fix over the obvious alternatives.</strong> Three solution directions were scored against impact, effort, and confidence. Contextual nudges were cheap and quick but only improved <em>discovery</em> — they never touch the mental model, so they'd convert the 49% who never noticed voice while leaving the 61% who distrust it untouched. A follow-up flywheel (an inline mic after each response) was a strong <em>habit</em> mechanic but couldn't drive <em>first</em> use. Study Mode won because it's the only direction that changes what students <em>believe voice is for</em> — it reframes voice from accidental novelty to purposeful study tool. Crucially, the other two aren't discarded; they become Phase 2 reinforcers once Study Mode has bootstrapped the habit they'd otherwise have nothing to reinforce.</p>
+<p><strong>The discipline — what it deliberately doesn't do.</strong> Voice is never forced; typing stays fully available and "Not now" is given equal visual weight (no dark patterns). It doesn't alter ChatGPT's answers or require a new account. And several tempting ideas were explicitly descoped to later phases — gamification and streaks, a vernacular-language selector, the follow-up flywheel, and any non-India rollout — because each either depends on a habit that doesn't exist yet or needs its own dedicated research. Saying no to those now is what keeps the two-week scope honest.</p>
+<p><strong>The metric choice that signals the most judgement:</strong> the North Star is <strong>Day-7 voice retention</strong>, deliberately <em>not</em> weekly-active voice users. WAU can be inflated by aggressive nudging; retention is what isolates a genuine habit from nudge-driven novelty. Choosing the metric that can't be gamed by the very nudges you're shipping is the whole point.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c7">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">07</p><h2 id="c7">Metrics, launch &amp; what's next</h2></div>
+    <div class="prose">
+<p><strong>Deliverables:</strong> a full project report, an infographic series, and a KPI tree.</p>
+<p><strong>The measurement frame.</strong> North Star: Day-7 voice retention ≥50%. Supporting 90-day targets: awareness 58% → 85%, first-session voice-attempt rate ≥25%, Study Mode banner CTR ≥15%, and weekly-active voice users 11% → 30%. Guardrails keep the win honest: post-voice CSAT ≥4.2/5, accidental audio-conversation triggers &lt;2%, mid-recording cancel rate &lt;15%, and overall DAU regression &lt;5%. The business metric above the North Star is MAU-Voice, decomposed as total users × voice-conversion rate — and this solution targets the conversion-rate lever specifically.</p>
+<p><strong>The launch is concrete, not hand-wavy.</strong> A two-week sprint ships the UI fix first (design and build, then a 50% A/B launch tracking mic-tap rate), then Study Mode (entry triggers, recording and review, trust signals, localisation), then end-to-end QA with Hinglish copy reviewed by a native speaker, then launch to a 50% student segment with a 90-day measurement window. Two clean experiments keep the interventions independently measurable: one for the UI fix (primary metric: mic-tap rate) and one for Study Mode nested inside the UI-fix treatment arm (primary metric: Day-7 retention). Independent feature flags and explicit kill-switch thresholds back it up — roll back Study Mode if CSAT drops below 3.5, roll back the UI fix if audio-conversation usage falls more than 30%, full rollback if DAU regresses more than 5%.</p>
+<p><em>(This is a concept-stage project. All targets are projected, not measured; the supporting evidence is a directional 38-student survey and 6 interviews — labelled as such.)</em></p>
+<p><strong>Takeaway:</strong> the entire solution in four moves — fix the entry point, name the context, show them it worked, and the habit will follow. The voice behaviour already exists; the job was only ever to give it a legitimate reason, a safe context, and a trustworthy first try on ChatGPT.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#case-studies"><span>Back to</span>All case studies</a>
+    <a href="../projects/luxetravel.html"><span>Next</span>LuxeTravel AI</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

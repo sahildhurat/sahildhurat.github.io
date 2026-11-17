@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FundFacts — Sahil Dhurat</title>
+<meta name="description" content="Answers factual questions on 10 Indian mutual fund schemes in three sentences or fewer, each with one source and a data-freshness date.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects" aria-current="page">Projects</a>
+      <a class="hide-sm" href="../#case-studies">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#projects">Projects</a> / 06 · FundFacts</p>
+      <h1 id="case-title">FundFacts</h1>
+      <p class="kind-line">Mutual fund FAQ assistant</p>
+      <p class="lede">Answers factual questions on 10 Indian mutual fund schemes in three sentences or fewer, each with one source and a data-freshness date.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://rag-ecru.vercel.app/">Live app</a>
+        <a class="btn" href="https://github.com/sahildhurat/RAG">Code</a>
+        <a class="btn" href="https://drive.google.com/file/d/1zC3g5Qu-6hl4fF0hLjfxOdTnNbq4x7uP/view?usp=sharing">Full report</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The call</h2>
+      <p>The refusal list is the spec. No advice, no comparisons, no performance claims, and answers come from the right fund's documents only.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter boxed" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">The Problem</h2></div>
+    <div class="prose">
+<p>Two audiences, one shared need. Retail investors comparing mutual funds want quick, verifiable facts — what's the exit load, the minimum SIP, the fund manager — without wading through scheme documents or, worse, absorbing advice disguised as information. Support and content teams at investment platforms answer the same factual questions hundreds of times a week.</p>
+<p>The obvious answer — "put a chatbot on it" — is exactly where the danger lives. A financial chatbot that invents an expense ratio, fabricates a return number, or drifts into "you should invest in..." isn't a UX bug; in the Indian regulatory context, it's a SEBI-shaped liability. Coming from banking roles where every customer-facing number passed compliance review, I saw the real product challenge clearly: <strong>the hard part isn't making an AI that answers — it's making one that's safe to put in front of customers.</strong> Trustworthiness is the product; intelligence is just the delivery mechanism.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">What it does</h2></div>
+    <div class="prose">
+<p>A live assistant covering 10 Indian mutual fund schemes. Every answer is capped at 3 sentences, carries exactly one source citation, and is stamped with a data-freshness date. Ask it anything outside the facts — should I invest, which fund is better, what were the returns — and it politely refuses, pointing to AMFI/SEBI resources or the official factsheet instead. A permanent disclaimer sits on screen: <em>"Facts-only. No investment advice."</em> The knowledge base refreshes itself nightly so answers never quietly go stale.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">The product decisions that shaped it</h2></div>
+    <div class="prose">
+<ul><li><strong>The refusal set is the spec.</strong> Before writing any code, I defined what the product must never do: no advice, no comparisons, no performance numbers, no answers beyond its 10-fund scope. Scope isn't a limitation to apologise for here — it's the compliance feature that makes the product shippable at all. Deciding what to refuse, and making that legible to users up front, did more for trustworthiness than any accuracy improvement.</li><li><strong>"Never confuses one fund for another" is a product promise, enforced structurally.</strong> With 10 funds whose documents all discuss the same concepts — exit loads, expense ratios, AUM — the naive version confidently answered questions about Fund A using Fund B's numbers, with a citation attached. A wrong-but-confident answer is the worst possible outcome for a trust product. The fix wasn't a smarter model or a sterner prompt: the retrieval layer was redesigned so a question about one fund <em>can only</em> pull that fund's documents. The promise lives in architecture, where it can't leak.</li><li><strong>The citation is generated by code, not by the AI.</strong> Models are unreliable at reproducing URLs exactly — so the one element users need to verify an answer was simply taken away from the model and appended programmatically from the source data. A small decision with an outsized trust payoff.</li><li><strong>The freshness stamp is trust UX.</strong> "Last updated from sources: [date]" on every answer converts an invisible backend property (is this data current?) into a visible user-facing promise — and created accountability that later caught a real bug.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">How it works (the short version)</h2></div>
+    <div class="prose">
+<p>Official fund pages are scraped and aggressively cleaned — roughly a quarter of the raw text was navigation menus and promotional noise that would have degraded every answer — then chunked, embedded, and stored with fund-name metadata. Queries are scrubbed of PII (PAN, Aadhaar, account numbers) before any AI sees them, routed to the right fund's documents, answered by a fast LLM under a strict facts-only system prompt, and cited from source metadata. Stack: Python, LangChain, ChromaDB, Groq, React on Vercel, FastAPI on Render, with a nightly automated data refresh.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">How I measured it</h2></div>
+    <div class="prose">
+<p>The launch bar was an 8-scenario automated evaluation spanning factual accuracy, guardrails, and privacy: <strong>94% (7.5/8)</strong>. Advice refusal, performance-number deflection, and PII scrubbing all passed cleanly. The one partial pass was instructive — asked about an out-of-scope stock, the assistant correctly declined but volunteered tangential context, bending (not breaking) the strict refusal rule. In production, the metrics I'd track are trust metrics: citation click-through (are users verifying?), refusal precision (are we declining the right things?), and support-ticket deflection for the platform teams this serves.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">What broke, and what it taught me</h2></div>
+    <div class="prose">
+<p>The best bug in the project was invisible: daily data refreshes were silently <em>appending</em> copies instead of replacing them, so stale answers with old dates crept in over weeks. Nothing crashed — the product just got quietly less trustworthy every day. It surfaced only because the freshness stamp made staleness visible to users. The PM lesson: <strong>data quality failures are silent and cumulative, so trust properties need to be monitored as user-facing metrics, not assumed as backend behaviour.</strong> And the residual gap between guarantees enforced in code (which held everywhere) and rules written in prompts (which bent at the margins) is now how I'd frame QA priorities for any AI product: put what you can't afford to lose in architecture; budget human attention for the rest.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c7">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">07</p><h2 id="c7">What I'd do next</h2></div>
+    <div class="prose">
+<p>Expand the corpus fund-by-fund with the same metadata discipline, add answer-level user feedback ("was this accurate?") as a trust telemetry stream, and pilot it as an internal support-agent tool — the lowest-risk beachhead before anything customer-facing.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#projects"><span>Back to</span>All projects</a>
+    <a href="../projects/trailsplit.html"><span>Next</span>TrailSplit</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

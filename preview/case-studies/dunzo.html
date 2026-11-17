@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunzo — Sahil Dhurat</title>
+<meta name="description" content="Quick commerce was winnable; Blinkit, Zepto and Instamart all scaled. Dunzo specifically lost.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#projects">Projects</a>
+      <a class="hide-sm" href="../#case-studies" aria-current="page">Case studies</a>
+      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="board">
+  <section class="wrap case-hero" aria-labelledby="case-title">
+    <div>
+      <p class="crumbs"><a href="../#case-studies">Case studies</a> / 11 · Dunzo</p>
+      <h1 id="case-title">Dunzo</h1>
+      <p class="kind-line">Post-mortem</p>
+      <p class="lede">Product post-mortem — root-cause analysis and counterfactual strategy, built from public filings and press coverage</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://sahildhurat.github.io/DunzoPostMortem/">Interactive dashboard</a>
+        <a class="btn" href="https://drive.google.com/file/d/1TZpohYWo9zm0Oq2NqM5EfVXHuOhYOJ4e/view?usp=sharing">Deck</a>
+      </div>
+    </div>
+    <aside class="index-card call-card">
+      <h2>The cause</h2>
+      <p>It left the errands category it created to fight a grocery war as the smallest player, funded by one investor with veto rights, so when the bet failed it could neither raise nor sell.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="chapters">
+
+  <section class="chapter" aria-labelledby="c1">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">TL;DR</h2></div>
+    <div class="prose">
+<ul><li><strong>The setup</strong> — Quick commerce was winnable. In the same market over the same years, Blinkit, Zepto, and Swiggy Instamart all scaled, at least one to operating profit. Dunzo specifically lost.</li><li><strong>Why</strong> — Two root causes. It abandoned the differentiated, asset-light category it created (hyperlocal errands) to fight a commoditised grocery war as the smallest of four players — and funded that bet with a single dominant investor holding veto rights, so when the bet failed it could neither raise elsewhere nor sell.</li><li><strong>The lesson</strong> — The brutal unit economics and the loss of focus were symptoms, not the disease. A moat you abandon is worth nothing, and capital that concentrates control is most dangerous when it funds an unproven bet.</li></ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c2">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">Thesis</h2></div>
+    <div class="prose">
+<p>Dunzo didn't lose to quick commerce. It abandoned the category it created and owned, walked into a commodity war it was structurally positioned to lose, and funded that move with capital that removed every exit. It wasn't the category — it was the company.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c3">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">Context &amp; the tension</h2></div>
+    <div class="prose">
+<p>Dunzo launched in 2014 in Bengaluru as a WhatsApp-based concierge service and grew into an asset-light hyperlocal aggregator — no owned inventory, stores, or warehouses, just a brand and the routing tech to move things across a city. It did something rare: it created a category and owned it. "Dunzo it" entered everyday speech, it became the first Indian startup to take direct Google investment (2017), and it was the last hyperlocal startup standing in a category that had killed its peers.</p>
+<p>The tension a serious post-mortem has to name honestly: the original errand model had two real flaws. <strong>Inventory blindness</strong> — kiranas didn't track stock in real time, so orders failed on stock-outs, and reliability was capped by someone else's shelf. And <strong>thin errand economics</strong> — a rider cost roughly ₹600/day to deploy while an errand earned about ₹50, so each rider needed ~12 orders a day just to break even. So management faced a genuine problem: a differentiated business that was hard to scale profitably. Looking at dark stores was defensible. The <em>how</em>, the <em>how fast</em>, and the <em>at what structural cost</em> were not.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c4">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">The diagnosis — two root causes</h2></div>
+    <div class="prose">
+<p>The first move is to rule out the easy explanation. It wasn't the category: quick commerce was demonstrably winnable, and three rivals proved it in the same market and the same window. Dunzo's failure is therefore company-specific — and it traces to two root causes. The negative unit economics and the loss of focus that usually headline this story are real, but they're <em>mechanisms</em>, not causes.</p>
+<ul><li><strong>Root cause 1 — Positioning: a moat traded for a commodity war.</strong> The moat was never the brand; it was a job only Dunzo did well. There are two different jobs here. The <strong>errand job</strong> is unplanned and one-off — a forgotten charger, a document to drop, late-night medicine — where the alternatives (do it yourself, a courier, ask a friend) are all slow or unreliable, so loyalty was high and the brand became the verb. The <strong>grocery job</strong> is a planned restock where the alternatives are Blinkit, Zepto, Instamart, BigBasket, or the kirana downstairs, and loyalty is low because users switch to whoever discounts. The errand job was differentiated and underserved; the grocery job was a commodity already owned by better-funded players. Dunzo left the job only it could do for the job anyone could — trading a position where its strengths (asset-light routing tech, category leadership, defending a niche others ignored) were the win condition, for one where its weaknesses (the density and balance sheet it didn't have, as the 4th of 4 players who'd need to outspend three richer rivals) were the win condition.</li><li><strong>Root cause 2 — Governance: capital that removed the exits.</strong> In January 2022, Reliance Retail led roughly $240M (≈₹1,645 Cr) for ~26% at a ~$775M valuation — with veto power over fundraising and major strategic decisions. That structure did two damaging things at once. It created <strong>strategic capture</strong>: Reliance wanted Dunzo as last-mile infrastructure for JioMart, so the dominant investor's incentive and the company's riskiest product bet reinforced each other, weakening the internal check that should have questioned the pivot. And it caused <strong>optionality destruction</strong>: the veto meant Dunzo couldn't raise cleanly elsewhere or freely accept a buyer, so when the cash crunch hit, rescue talks with Swiggy, PhonePe, and BigBasket stalled or fell through. The burn was survivable. The lock was not — one strategic investor, unwilling to refund and slow to release, left no path out.</li></ul>
+<p><strong>The symptoms these caused</strong> (visible, but downstream): an average order value around ₹400 against a dark-store break-even near ₹800, losing ~₹230–300 on every order; roughly ₹9 spent to earn each ₹1 of operating revenue in FY23; ₹310 Cr of advertising (including IPL) while the company burned cash; an FY23 net loss of ₹1,801 Cr; and a contribution margin of about −₹44 per order. Worse, <em>every one of the leading signals was knowable monthly, per store</em> — negative contribution margin, orders-per-store below break-even, the AOV gap, demand that only moved on discounts — but the company optimised GMV and order growth and only the lagging annual losses forced the reckoning. Underneath it all sat an identity problem: Dunzo ran concierge, hyperlocal, and quick commerce at once, then "focused" backwards — shutting the two differentiated businesses and betting everything on the commodity one.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c5">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">How the diagnosis was built — and its honest limits</h2></div>
+    <div class="prose">
+<p>The method is deliberately structured to separate cause from symptom: a root-cause analysis that demotes unit economics and focus to mechanisms; a jobs-to-be-done framing that shows the moat was a <em>job</em>, not a brand; a reconstruction of per-order economics from public filings; and a leading-vs-lagging indicator lens that pinpoints where a PM could have intervened in near-real-time. The interactive dashboard makes the core argument tangible — it gates store expansion on per-store contribution margin (rather than GMV, order count, or store count) and lets you watch the trajectory that growth metrics hid.</p>
+<p>The credibility comes from stating the limits plainly rather than manufacturing precision. Public disclosures are annual, not cohort-level. The per-order economics are reconstructed from reported figures, not internal data. And the causal weighting between the three forces at play — positioning, governance, and the 2022–23 funding winter — is a reasoned judgement, not a measurement. Naming that openly is the point: the analysis is honest about what it can and can't prove.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c6">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">What disciplined strategy looked like — and the counterfactual</h2></div>
+    <div class="prose">
+<p>The post-mortem's value isn't hindsight blame; it's the alternative that was actually available in 2021. Two disciplined paths existed. The first was to <strong>defend and deepen the moat</strong> — double down on premium hyperlocal errands plus a B2B delivery-as-a-service business, both asset-light, differentiated, and aligned with Dunzo's real advantages. The second was to <strong>enter quick commerce narrow and unencumbered</strong> — one model instead of three, a few cities, proving per-store contribution margin <em>before</em> scaling, on capital that preserved the right to pivot or sell. Dunzo did neither.</p>
+<p>A concrete version of the plan, as PM in 2021, with the objective of defending the errand moat and fixing its economics while treating quick commerce as a contained, metrics-gated experiment rather than a bet-the-company pivot: first, <strong>defend and monetise the moat</strong> through premium/subscription errands, higher metro density, and dynamic pricing to close the ₹50-per-errand vs ₹600-per-rider gap. Second, <strong>license the delivery stack</strong> — sell the routing and last-mile technology to retailers (including Reliance) as asset-light revenue that plays to the real tech advantage. Third, <strong>a contained quick-commerce pilot</strong> in one or two cities, expanding store count only when per-store contribution margin clears break-even. Every stage gated on contribution margin per order as the North Star, alongside orders/store/day vs break-even, AOV, cohort retention, rider utilisation, and CAC payback. And the capital principle underneath all of it: raise on terms that preserve optionality — never hand a single investor a veto over an unproven bet.</p>
+<p>That the moat was real isn't just assertion: in 2025, Swiggy launched Crew, a premium concierge app — a bet on exactly the space Dunzo owned and walked away from.</p>
+<p><strong>The judgement call I'd defend most — refusing the grand counterfactual.</strong> The honest read is <em>not</em> "Dunzo becomes Blinkit." It's "Dunzo survives as a smaller, differentiated, possibly profitable business rather than a write-off." Overclaiming the upside would have been easy and more flattering; the defensible counterfactual is the modest one, and saying so is what separates analysis from a pitch.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="c7">
+    <div class="chapter-head"><p class="num-sm" aria-hidden="true">07</p><h2 id="c7">Lessons &amp; the bottom line</h2></div>
+    <div class="prose">
+<p><strong>Deliverables:</strong> a post-mortem deck and a hosted interactive dashboard that gates expansion on per-store contribution margin.</p>
+<p><strong>Four lessons for product leaders, drawn straight from the two root causes:</strong></p>
+<ul><li>A moat you abandon is worth nothing — before a major move, ask whether it <em>extends</em> your unique advantage or trades it away.</li><li>Match capital structure to strategic certainty — control-concentrating capital is most dangerous precisely when it funds an unproven bet.</li><li>Put the real economic engine at the top of the metric tree — growth metrics flatter decks; contribution margin per unit decides survival.</li><li>Focus is resource allocation, not a slogan — parallel business lines are usually dilution wearing the costume of optionality.</li></ul>
+<p><strong>The bottom line:</strong> the market was winnable, and the company lost. Dunzo led a differentiated category, moved into a commoditised and capital-intensive one where it was structurally disadvantaged, funded the move with capital that removed its ability to recover — and did not survive the gap.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="next-nav" aria-label="More work">
+    <a href="../#case-studies"><span>Back to</span>All case studies</a>
+    <a href="../case-studies/cred.html"><span>Next</span>CRED</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
+      <a href="https://github.com/sahildhurat">GitHub</a>
+      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
+      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
