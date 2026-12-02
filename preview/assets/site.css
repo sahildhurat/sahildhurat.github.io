@@ -77,6 +77,10 @@ strong { color: var(--ink); font-weight: 600; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px 72px; align-items: start; padding-block: 64px 56px; }
 .badge { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; padding: 8px 12px; background: var(--paper); border: 1px solid var(--ink); color: var(--ink); font: 500 13px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.badges .badge { margin-bottom: 0; }
+.badge-top { border-color: var(--orange); color: var(--orange); }
+.badge-top::before { border-radius: 1px; background: var(--orange); transform: rotate(45deg); }
 .hero-title { font-size: clamp(44px, 6.2vw, 90px); line-height: 0.98; letter-spacing: -0.03em; word-spacing: 0.04em; }
 .hero-title .accent { color: var(--cobalt); }
 .underlined { position: relative; display: inline-block; }
