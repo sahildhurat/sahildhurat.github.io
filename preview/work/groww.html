@@ -1,221 +1,143 @@
 <!doctype html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why first-year SIPs stop — Sahil Dhurat</title>
-<meta name="description" content="Discovery research on 1.6M public posts about SIPs, eight investor interviews, and SIP Passbook, a concept MVP for Groww's first-time investors.">
+<meta name="description" content="Discovery research on 1.6M public posts about SIPs, eight investor interviews, and SIP Passbook, a concept MVP for Groww&#x27;s first-time investors.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
-</head>
-<body>
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" crossorigin href="../assets/fonts/Eczar_700Bold.woff">
+<link rel="stylesheet" href="../assets/look.css"><script defer src="../assets/try.js"></script>
+</head><body class="case">
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="site-head">
-  <div class="wrap">
-    <a class="mark" href="../" aria-label="Sahil Dhurat, home"><b>SD<i>.</i></b><span class="rule" aria-hidden="true"></span><span>Sahil Dhurat</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a class="hide-sm" href="../#about">About</a>
-      <a href="../#work" aria-current="page">Work</a>
-      <a class="hide-sm" href="../#case-studies">Case studies</a>
-      <a class="hide-sm" href="../#projects">Projects</a>
-      <a class="nav-resume" href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
-    </nav>
-  </div>
+<header class="wrap mast">
+<a class="sign" href="../">Sahil Dhurat<span>.</span></a>
+<nav aria-label="Main"><a href="../#work">Work</a><a class="side-link" href="../#outside">Side projects</a><a href="../#about">About</a><a class="linkin" href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a></nav>
 </header>
-
-<main id="main">
-
-<div class="board">
-  <section class="wrap case-hero" aria-labelledby="case-title">
-    <div>
-      <p class="crumbs"><a href="../#work">Work</a> / 01 · Groww</p>
-      <h1 id="case-title">Why first-year SIPs stop, and a passbook built to keep them going</h1>
-      <p class="lede">Groww's first-time mutual fund investors are most likely to stop a SIP in their first few months. I built a discovery engine to find out why from 1.6 million public posts, interviewed eight investors, and designed a concept that goes after the real cause.</p>
-      <dl class="meta">
-        <dt>My role</dt><dd>Everything: research design, analysis, product spec and the MVP</dd>
-        <dt>Built with</dt><dd>Claude and Google Antigravity, with every AI step evaluated</dd>
-      </dl>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://sippassbook.vercel.app/">Try the MVP</a>
-        <a class="btn" href="https://site-bice-three-88.vercel.app/">Discovery dashboard</a>
-        <a class="btn" href="https://site-bice-three-88.vercel.app/videos/passbook-demo.mp4">Demo video</a>
-        <a class="btn" href="https://github.com/sahildhurat/groww-engine">Code</a>
-      </div>
-    </div>
-    <figure class="shot">
-      <div class="phone"><img src="../assets/img/sip-passbook.png" width="390" height="780" alt="SIP Passbook screen showing an active SIP of ₹2,000 a month, 158.513 units allotted from eight confirmed instalments, and the latest instalment debited with units not confirmed yet."></div>
-      <figcaption>SIP Passbook, with synthetic demo data</figcaption>
-    </figure>
-  </section>
+<main id="main"><article class="wrap article">
+<section class="intro"><div><a class="textlink" href="../#work">All projects</a>
+ <p class="projectname">Groww SIP Passbook</p><h1>Why do first-time investors stop their SIP in year one?</h1><p>I found that a missed payment can end an investment someone intended to keep making. I built a way to follow every instalment.</p>
+ <div class="actions"><a class="primary" href="#try">Track an instalment</a><a class="textlink" href="#evidence">See the evidence</a></div>
+ <p class="reallinks"><a href="https://sippassbook.vercel.app/">Try the MVP</a><a href="https://site-bice-three-88.vercel.app/">Discovery dashboard</a><a href="https://site-bice-three-88.vercel.app/videos/passbook-demo.mp4">Demo video</a><a href="https://github.com/sahildhurat/groww-engine">Code</a></p>
+ </div><span class="spot pass" aria-hidden="true"></span></section>
+ <p class="disclosure">Independent concept. I researched the problem and built the prototype. This work is unaffiliated with the company.</p>
+ <section class="demo" id="try"><h2>Follow one instalment</h2>
+<p>Interactive example with sample data. Change the payment status to see what the investor would know.</p>
+<div class="sampler"><div><label for="scenario">This month’s SIP</label><select id="scenario"><option value="pending">Debited, awaiting units</option><option value="failed">Payment failed</option><option value="allotted">Units allotted</option></select>
+<ol class="track"><li><span>Bank debit</span><strong id="debit">Complete</strong></li><li><span>Units allotted</span><strong id="units">Pending</strong></li></ol></div>
+<div aria-live="polite" class="answer"><h3 id="meaning">Where’s my money?</h3><p id="explain">The debit went through. The fund hasn’t allotted units yet. This instalment is still in progress.</p></div></div>
+<small>These examples use prewritten explanations. The AI explainer was evaluated separately.</small></section>
+ <div class="reading" id="evidence"><p class="kicker">In short</p>
+<h2>Why first-year SIPs stop, and a passbook built to keep them going</h2>
+<p class="lede">Groww's first-time mutual fund investors are most likely to stop a SIP in their first few months. I built a discovery engine to find out why from 1.6 million public posts, interviewed eight investors, and designed a concept that goes after the real cause.</p>
+<dl class="facts"><dt>My role</dt><dd>Everything: research design, analysis, product spec and the MVP</dd>
+<dt>Built with</dt><dd>Claude and Google Antigravity, with every AI step evaluated</dd></dl>
+<ul><li>Losses make first-year investors think about stopping. Mechanics make them actually stop: payment lapses appear in 35% of stop stories and app friction in 30%, against 21% for disappointing returns.</li>
+<li>It happens early. Of first-time investors who say when they stopped, 49% did so within three months.</li>
+<li>SIP Passbook shows each instalment moving from bank to fund to units, so "where is my money" has an answer before it becomes a reason to quit.</li></ul>
+<figure class="bars"><figcaption>Three reasons mentioned in the 684 stop stories</figcaption><div><span>Payment lapses</span><b>35%</b><i aria-hidden="true" style="width:35.0%"></i></div><div><span>App friction</span><b>30%</b><i aria-hidden="true" style="width:30.0%"></i></div><div><span>Disappointing returns</span><b>21%</b><i aria-hidden="true" style="width:21.0%"></i></div></figure>
+<div class="insight"><p class="kicker">The insight</p><p class="says">Losses start the doubt. Failed payments end the SIP.</p></div>
+<h3>What I did</h3>
+<ul class="tasks"><li><span>Built a discovery engine over 1.6M public posts, with counts kept at every step</span><span class="st">Done</span></li>
+<li><span>Interviewed eight first-time investors to test what public data can't show</span><span class="st">Done</span></li>
+<li><span>Wrote the product spec and the rules the MVP must never break</span><span class="st">Done</span></li>
+<li><span>Built SIP Passbook and ran user tests</span><span class="st">Live</span></li>
+<li><span>Evaluated the AI explainer: 18 of 20 test questions, no critical errors</span><span class="st">Passed</span></li></ul>
+<section class="chapter" id="c1" aria-labelledby="c1-h"><p class="chapnum" aria-hidden="true">01</p><h2 id="c1-h">The question</h2>
+<p>Plenty of people start a SIP, and many of them stop within the first year. I wanted to know what separates the investors who keep going from the ones who stop, and which of those reasons a product can actually fix.</p>
+<p>The measure I worked towards: the share of first-year SIPs still active, or easy to restart, at month 12.</p>
+</section>
+<section class="chapter" id="c2" aria-labelledby="c2-h"><p class="chapnum" aria-hidden="true">02</p><h2 id="c2-h">How I found out</h2>
+<p>A handful of anecdotes can support any story, so I built a discovery engine that reads what investors say in public: Reddit, YouTube comments, Play Store and App Store reviews, TradingQ&amp;A and X. Every stage keeps its count, so nothing is dropped quietly.</p>
+<figure class="funnel">
+<figcaption>Each step narrows the data to stories that answer the question (bar length on a log scale)</figcaption>
+<ol>
+<li style="--w:100%"><span class="row"><span>Public records collected, usernames removed</span><b>1,631,157</b></span><span class="bar"></span></li>
+<li style="--w:86%"><span class="row"><span>Checked for relevance by AI</span><b>232,395</b></span><span class="bar"></span></li>
+<li style="--w:80%"><span class="row"><span>Episodes analysed</span><b>90,755</b></span><span class="bar"></span></li>
+<li style="--w:73%"><span class="row"><span>First-year investor episodes</span><b>32,868</b></span><span class="bar"></span></li>
+<li class="last" style="--w:46%"><span class="row"><span>Confirmed first-year stop stories</span><b>684</b></span><span class="bar"></span></li>
+</ol>
+</figure>
+<p>An AI model first judged whether each post was relevant, then pulled structured facts from each story, every fact tied to the exact words it came from. A second, date-aware read confirmed that someone had actually stopped before they were counted as a stopper, which makes those counts a floor, not an estimate.</p>
+<p>I checked the model against a stronger model on 300 items and against my own labels. Where agreement stayed low, as it did for open-ended "unmet need" themes, those themes are treated as colour, not evidence.</p>
+</section>
+<section class="chapter" id="c3" aria-labelledby="c3-h"><p class="chapnum" aria-hidden="true">03</p><h2 id="c3-h">What the evidence says</h2>
+<h3 style="margin-top:0">Losses start the doubt. Mechanics end the SIP.</h3>
+<p>Among first-year investors thinking about stopping, 55% describe negative returns. But among those who actually stopped, the most common routes are payment problems and app friction. Continuers see losses too: 21% of them mention negative returns, the same share as stoppers.</p>
+<div class="table-scroll">
+<table class="datatable">
+<caption>Routes to a stop in first-year stop stories (a story can have more than one)</caption>
+<thead><tr><th scope="col">Route</th><th class="num" scope="col">All sources</th><th class="num" scope="col">Reddit</th><th class="num" scope="col">YouTube</th><th class="num" scope="col">App reviews</th></tr></thead>
+<tbody>
+<tr><td>Payment lapse (failed or missed debit, mandate)</td><td class="num">35%</td><td class="num">17%</td><td class="num">41%</td><td class="num">80%</td></tr>
+<tr><td>App friction (bugs, confusion, trust)</td><td class="num">30%</td><td class="num">20%</td><td class="num">26%</td><td class="num">60%</td></tr>
+<tr><td>Disappointing returns</td><td class="num">21%</td><td class="num">28%</td><td class="num">6%</td><td class="num">9%</td></tr>
+<tr><td>Cash flow (crunch, income change)</td><td class="num">9%</td><td class="num">11%</td><td class="num">10%</td><td class="num">2%</td></tr>
+<tr><th scope="row">Stories</th><td class="num">684</td><td class="num">435</td><td class="num">88</td><td class="num">149</td></tr>
+</tbody>
+</table>
 </div>
-
-<div class="wrap">
-
-  <section class="short" aria-labelledby="short-title">
-    <div class="section-head"><div><h2 id="short-title" class="kicker" style="font:500 13px/1.4 var(--mono);letter-spacing:.09em;color:var(--cobalt)">In short</h2></div></div>
-    <div class="short-grid">
-      <ul>
-        <li>Losses make first-year investors think about stopping. Mechanics make them actually stop: payment lapses appear in 35% of stop stories and app friction in 30%, against 21% for disappointing returns.</li>
-        <li>It happens early. Of first-time investors who say when they stopped, 49% did so within three months.</li>
-        <li>SIP Passbook shows each instalment moving from bank to fund to units, so "where is my money" has an answer before it becomes a reason to quit.</li>
-      </ul>
-      <div class="insight-card"><p class="kicker">The insight</p><p>Losses start the doubt. Failed payments end the SIP.</p></div>
-    </div>
-    <h3 style="margin-top:44px;font:500 13px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)">What I did</h3>
-    <ul class="tasks" style="margin-top:14px">
-      <li><span>Built a discovery engine over 1.6M public posts, with counts kept at every step</span><span class="st">Done</span></li>
-      <li><span>Interviewed eight first-time investors to test what public data can't show</span><span class="st">Done</span></li>
-      <li><span>Wrote the product spec and the rules the MVP must never break</span><span class="st">Done</span></li>
-      <li><span>Built SIP Passbook and ran user tests</span><span class="st">Live</span></li>
-      <li><span>Evaluated the AI explainer: 18 of 20 test questions, no critical errors</span><span class="st">Passed</span></li>
-    </ul>
-  </section>
-
-  <div style="margin-top:72px;border-top:2px solid var(--ink)">
-
-  <section class="chapter" aria-labelledby="c1">
-    <div class="chapter-head"><p class="num-sm" aria-hidden="true">01</p><h2 id="c1">The question</h2></div>
-    <div class="prose">
-      <p>Plenty of people start a SIP, and many of them stop within the first year. I wanted to know what separates the investors who keep going from the ones who stop, and which of those reasons a product can actually fix.</p>
-      <p>The measure I worked towards: the share of first-year SIPs still active, or easy to restart, at month 12.</p>
-    </div>
-  </section>
-
-  <section class="chapter" aria-labelledby="c2">
-    <div class="chapter-head"><p class="num-sm" aria-hidden="true">02</p><h2 id="c2">How I found out</h2></div>
-    <div class="prose">
-      <p>A handful of anecdotes can support any story, so I built a discovery engine that reads what investors say in public: Reddit, YouTube comments, Play Store and App Store reviews, TradingQ&amp;A and X. Every stage keeps its count, so nothing is dropped quietly.</p>
-      <figure class="funnel">
-        <figcaption>Each step narrows the data to stories that answer the question (bar length on a log scale)</figcaption>
-        <ol>
-          <li style="--w:100%"><span class="row"><span>Public records collected, usernames removed</span><b>1,631,157</b></span><span class="bar"></span></li>
-          <li style="--w:86%"><span class="row"><span>Checked for relevance by AI</span><b>232,395</b></span><span class="bar"></span></li>
-          <li style="--w:80%"><span class="row"><span>Episodes analysed</span><b>90,755</b></span><span class="bar"></span></li>
-          <li style="--w:73%"><span class="row"><span>First-year investor episodes</span><b>32,868</b></span><span class="bar"></span></li>
-          <li class="last" style="--w:46%"><span class="row"><span>Confirmed first-year stop stories</span><b>684</b></span><span class="bar"></span></li>
-        </ol>
-      </figure>
-      <p>An AI model first judged whether each post was relevant, then pulled structured facts from each story, every fact tied to the exact words it came from. A second, date-aware read confirmed that someone had actually stopped before they were counted as a stopper, which makes those counts a floor, not an estimate.</p>
-      <p>I checked the model against a stronger model on 300 items and against my own labels. Where agreement stayed low, as it did for open-ended "unmet need" themes, those themes are treated as colour, not evidence.</p>
-    </div>
-  </section>
-
-  <section class="chapter" aria-labelledby="c3">
-    <div class="chapter-head"><p class="num-sm" aria-hidden="true">03</p><h2 id="c3">What the evidence says</h2></div>
-    <div class="prose">
-      <h3 style="margin-top:0">Losses start the doubt. Mechanics end the SIP.</h3>
-      <p>Among first-year investors thinking about stopping, 55% describe negative returns. But among those who actually stopped, the most common routes are payment problems and app friction. Continuers see losses too: 21% of them mention negative returns, the same share as stoppers.</p>
-      <div class="table-scroll">
-        <table class="datatable">
-          <caption>Routes to a stop in first-year stop stories (a story can have more than one)</caption>
-          <thead><tr><th scope="col">Route</th><th scope="col" class="num">All sources</th><th scope="col" class="num">Reddit</th><th scope="col" class="num">YouTube</th><th scope="col" class="num">App reviews</th></tr></thead>
-          <tbody>
-            <tr><td>Payment lapse (failed or missed debit, mandate)</td><td class="num">35%</td><td class="num">17%</td><td class="num">41%</td><td class="num">80%</td></tr>
-            <tr><td>App friction (bugs, confusion, trust)</td><td class="num">30%</td><td class="num">20%</td><td class="num">26%</td><td class="num">60%</td></tr>
-            <tr><td>Disappointing returns</td><td class="num">21%</td><td class="num">28%</td><td class="num">6%</td><td class="num">9%</td></tr>
-            <tr><td>Cash flow (crunch, income change)</td><td class="num">9%</td><td class="num">11%</td><td class="num">10%</td><td class="num">2%</td></tr>
-            <tr><th scope="row">Stories</th><td class="num">684</td><td class="num">435</td><td class="num">88</td><td class="num">149</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>It happens early</h3>
-      <p>49% of first-time stoppers who say when they stopped did so within three months, and 25% in months 7 to 12. The first months mix set-up problems, like a failed first debit or confusion in the app, with early losses. From month four, seeing losses or flat returns dominates.</p>
-      <h3>Unanswered support is a warning sign</h3>
-      <p>Of first-year stoppers who describe what they tried in the app before stopping, 40% had contacted support without getting a resolution.</p>
-      <h3>Flexibility exists but isn't used</h3>
-      <p>Continuers hold a long-term view (71% of their reasons). Almost nobody describes pausing or reducing a SIP instead of stopping it, even though apps offer both.</p>
-    </div>
-  </section>
-
-  <section class="chapter" aria-labelledby="c4">
-    <div class="chapter-head"><p class="num-sm" aria-hidden="true">04</p><h2 id="c4">Where a product can help</h2></div>
-    <div class="prose">
-      <p>I compared how often each problem area shows up in stop stories versus continue stories. The two areas that separate them on every source are payments and "where is my money".</p>
-      <div class="table-scroll">
-        <table class="datatable">
-          <caption>Share of first-year stop and continue stories mentioning each area, all sources</caption>
-          <thead><tr><th scope="col">Area</th><th scope="col" class="num">Stop stories</th><th scope="col" class="num">Continue stories</th><th scope="col">Holds on</th></tr></thead>
-          <tbody>
-            <tr><td>Payment and AutoPay problems</td><td class="num">34.6%</td><td class="num">5.9%</td><td>Reddit, YouTube, app reviews</td></tr>
-            <tr><td>"Where is my money" and unresolved support</td><td class="num">32.3%</td><td class="num">2.9%</td><td>Reddit, YouTube, app reviews</td></tr>
-            <tr><td>Control of the SIP (skip, pause, edit, cancel)</td><td class="num">12.4%</td><td class="num">1.6%</td><td>Reddit, YouTube</td></tr>
-            <tr><td>Cash-flow shocks</td><td class="num">9.4%</td><td class="num">4.8%</td><td>Reddit, YouTube</td></tr>
-            <tr><td>Returns versus expectations</td><td class="num">30.0%</td><td class="num">25.1%</td><td>Reddit only</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Public posts over-represent loud failures; people who quietly let a SIP lapse rarely post about it. So I interviewed eight first-time investors to test what the data couldn't show.</p>
-      <ul>
-        <li>4 of the 5 who had stopped did so after a life event: a job loss, a job switch, a stipend ending, a family emergency.</li>
-        <li>6 of 8 followed their SIP mainly through bank SMS, which shows money leaving but not what it became.</li>
-        <li>4 of 8 confused their own return with the fund's.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="chapter" aria-labelledby="c5">
-    <div class="chapter-head"><p class="num-sm" aria-hidden="true">05</p><h2 id="c5">What I built</h2></div>
-    <div class="prose">
-      <p class="pull">Your bank's SMS shows the money leaving. SIP Passbook shows what it became.</p>
-      <p>UPI moves money in seconds; a SIP takes days. While an instalment is in between, the investor sees a debit SMS and nothing else. SIP Passbook gives each SIP one screen that works like a bank passbook: every instalment shows each step, from bank debit to order placed to units allotted, with its source and the time it was last confirmed.</p>
-      <p>One AI feature, Sensecheck, explains any line in plain words, using only verified facts and approved help content. It declines investment-advice questions with a fixed answer.</p>
-      <h3>The rules I set before building</h3>
-      <ul>
-        <li>No investment advice, predictions or "you should continue" nudges.</li>
-        <li>No fear, urgency, streaks or guilt. Leaving is never made harder, and every option carries equal visual weight.</li>
-        <li>A step that hasn't happened is never shown as done. Missing data says "not confirmed yet", with the time.</li>
-        <li>It's labelled a supplementary view; the consolidated account statement stays the official record.</li>
-      </ul>
-      <h3>Tested before it ships</h3>
-      <p>Sensecheck can only go live by passing an evaluation gate. On 20 hand-labelled questions it gave acceptable answers to 18, meeting the 90% bar, with no critical errors. An optional personal layer, a note to your future self and life markers, can be switched on or off for user tests.</p>
-      <p>The concept started broader, as a "SIP locker" with receipts, memories and a day-one promise, and I cut it back to the passbook.</p>
-    </div>
-  </section>
-
-  <section class="chapter" aria-labelledby="c6">
-    <div class="chapter-head"><p class="num-sm" aria-hidden="true">06</p><h2 id="c6">Limits and next steps</h2></div>
-    <div class="prose">
-      <p>Public data can't size quiet drift, eight interviews are a small sample, and the passbook runs on synthetic data. The next test is whether seeing each instalment's status reduces "where is my money" contacts and stops in the first quarter for real users.</p>
-      <h3>Everything behind this page</h3>
-      <ul class="links-list">
-        <li><a href="https://site-bice-three-88.vercel.app/">Discovery dashboard: findings, stories and method</a></li>
-        <li><a href="https://site-bice-three-88.vercel.app/videos/engine-walkthrough.mp4">Engine walkthrough (video)</a></li>
-        <li><a href="https://site-bice-three-88.vercel.app/research/interview-transcripts.pdf">Interview transcripts (PDF)</a></li>
-        <li><a href="https://site-bice-three-88.vercel.app/research/user-test-transcripts.pdf">User-test transcripts (PDF)</a></li>
-        <li><a href="https://github.com/sahildhurat/groww-engine">Discovery engine code</a></li>
-        <li><a href="https://github.com/sahildhurat/groww-again">SIP Passbook code</a></li>
-      </ul>
-    </div>
-  </section>
-
-  </div>
-
-  <nav class="next-nav" aria-label="More work">
-    <a href="../#work"><span>Back to</span>All work</a>
-    <a href="google-photos.html"><span>Next</span>Google Photos</a>
-  </nav>
-
+<h3>It happens early</h3>
+<p>49% of first-time stoppers who say when they stopped did so within three months, and 25% in months 7 to 12. The first months mix set-up problems, like a failed first debit or confusion in the app, with early losses. From month four, seeing losses or flat returns dominates.</p>
+<h3>Unanswered support is a warning sign</h3>
+<p>Of first-year stoppers who describe what they tried in the app before stopping, 40% had contacted support without getting a resolution.</p>
+<h3>Flexibility exists but isn't used</h3>
+<p>Continuers hold a long-term view (71% of their reasons). Almost nobody describes pausing or reducing a SIP instead of stopping it, even though apps offer both.</p>
+</section>
+<section class="chapter" id="c4" aria-labelledby="c4-h"><p class="chapnum" aria-hidden="true">04</p><h2 id="c4-h">Where a product can help</h2>
+<p>I compared how often each problem area shows up in stop stories versus continue stories. The two areas that separate them on every source are payments and "where is my money".</p>
+<div class="table-scroll">
+<table class="datatable">
+<caption>Share of first-year stop and continue stories mentioning each area, all sources</caption>
+<thead><tr><th scope="col">Area</th><th class="num" scope="col">Stop stories</th><th class="num" scope="col">Continue stories</th><th scope="col">Holds on</th></tr></thead>
+<tbody>
+<tr><td>Payment and AutoPay problems</td><td class="num">34.6%</td><td class="num">5.9%</td><td>Reddit, YouTube, app reviews</td></tr>
+<tr><td>"Where is my money" and unresolved support</td><td class="num">32.3%</td><td class="num">2.9%</td><td>Reddit, YouTube, app reviews</td></tr>
+<tr><td>Control of the SIP (skip, pause, edit, cancel)</td><td class="num">12.4%</td><td class="num">1.6%</td><td>Reddit, YouTube</td></tr>
+<tr><td>Cash-flow shocks</td><td class="num">9.4%</td><td class="num">4.8%</td><td>Reddit, YouTube</td></tr>
+<tr><td>Returns versus expectations</td><td class="num">30.0%</td><td class="num">25.1%</td><td>Reddit only</td></tr>
+</tbody>
+</table>
 </div>
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div>
-      <p class="contact"><a href="mailto:sahil.dhurat@outlook.com">sahil.dhurat@outlook.com</a></p>
-      <p class="disclaimer">Concept work. Not affiliated with Groww. SIP Passbook uses synthetic demo data and is not investment advice.</p>
-    </div>
-    <nav aria-label="Elsewhere">
-      <a href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a>
-      <a href="https://github.com/sahildhurat">GitHub</a>
-      <a href="https://nextleap.app/portfolio/sahil-dhurat">NextLeap</a>
-      <a href="https://drive.google.com/file/d/16mVuV6dT9pFEHMeCt_t-MgY8AIMUmg17/view?usp=sharing">Resume</a>
-    </nav>
-  </div>
-</footer>
-</body>
-</html>
+<p>Public posts over-represent loud failures; people who quietly let a SIP lapse rarely post about it. So I interviewed eight first-time investors to test what the data couldn't show.</p>
+<ul>
+<li>4 of the 5 who had stopped did so after a life event: a job loss, a job switch, a stipend ending, a family emergency.</li>
+<li>6 of 8 followed their SIP mainly through bank SMS, which shows money leaving but not what it became.</li>
+<li>4 of 8 confused their own return with the fund's.</li>
+</ul>
+</section>
+<section class="chapter" id="c5" aria-labelledby="c5-h"><p class="chapnum" aria-hidden="true">05</p><h2 id="c5-h">What I built</h2>
+<figure class="shot"><img src="../assets/img/sip-passbook.png" width="390" height="780" alt="SIP Passbook screen showing an active SIP of ₹2,000 a month, 158.513 units allotted from eight confirmed instalments, and the latest instalment debited with units not confirmed yet." loading="lazy"><figcaption>SIP Passbook, with synthetic demo data</figcaption></figure>
+<p class="pull">Your bank's SMS shows the money leaving. SIP Passbook shows what it became.</p>
+<p>UPI moves money in seconds; a SIP takes days. While an instalment is in between, the investor sees a debit SMS and nothing else. SIP Passbook gives each SIP one screen that works like a bank passbook: every instalment shows each step, from bank debit to order placed to units allotted, with its source and the time it was last confirmed.</p>
+<p>One AI feature, Sensecheck, explains any line in plain words, using only verified facts and approved help content. It declines investment-advice questions with a fixed answer.</p>
+<h3>The rules I set before building</h3>
+<ul>
+<li>No investment advice, predictions or "you should continue" nudges.</li>
+<li>No fear, urgency, streaks or guilt. Leaving is never made harder, and every option carries equal visual weight.</li>
+<li>A step that hasn't happened is never shown as done. Missing data says "not confirmed yet", with the time.</li>
+<li>It's labelled a supplementary view; the consolidated account statement stays the official record.</li>
+</ul>
+<h3>Tested before it ships</h3>
+<p>Sensecheck can only go live by passing an evaluation gate. On 20 hand-labelled questions it gave acceptable answers to 18, meeting the 90% bar, with no critical errors. An optional personal layer, a note to your future self and life markers, can be switched on or off for user tests.</p>
+<p>The concept started broader, as a "SIP locker" with receipts, memories and a day-one promise, and I cut it back to the passbook.</p>
+</section>
+<section class="chapter" id="c6" aria-labelledby="c6-h"><p class="chapnum" aria-hidden="true">06</p><h2 id="c6-h">Limits and next steps</h2>
+<p>Public data can't size quiet drift, eight interviews are a small sample, and the passbook runs on synthetic data. The next test is whether seeing each instalment's status reduces "where is my money" contacts and stops in the first quarter for real users.</p>
+<h3>Everything behind this page</h3>
+<ul class="links-list">
+<li><a href="https://site-bice-three-88.vercel.app/">Discovery dashboard: findings, stories and method</a></li>
+<li><a href="https://site-bice-three-88.vercel.app/videos/engine-walkthrough.mp4">Engine walkthrough (video)</a></li>
+<li><a href="https://site-bice-three-88.vercel.app/research/interview-transcripts.pdf">Interview transcripts (PDF)</a></li>
+<li><a href="https://site-bice-three-88.vercel.app/research/user-test-transcripts.pdf">User-test transcripts (PDF)</a></li>
+<li><a href="https://github.com/sahildhurat/groww-engine">Discovery engine code</a></li>
+<li><a href="https://github.com/sahildhurat/groww-again">SIP Passbook code</a></li>
+</ul>
+</section>
+</div>
+ <nav class="next" aria-label="More projects"><a class="textlink" href="../#work">All projects</a><a class="more" href="google-photos.html">Google Photos, “The One Where”</a></nav>
+ </article></main>
+<footer class="wrap"><span class="spot chai" aria-hidden="true"></span><div><h2>Fancy a chat?</h2><p>Open to APM and PM roles</p></div><div class="actions"><a class="primary" href="https://www.linkedin.com/in/sahil-dhurat/">LinkedIn</a><a class="textlink" href="../assets/Sahil_Dhurat_Resume.pdf">Resume (PDF)</a><a class="textlink" href="mailto:sahil.dhurat@outlook.com">Email</a><a class="textlink" href="https://github.com/sahildhurat">GitHub</a></div></footer>
+<p class="wrap footnote">Concept work. Not affiliated with Groww. SIP Passbook uses synthetic demo data and is not investment advice.</p>
+</body></html>
